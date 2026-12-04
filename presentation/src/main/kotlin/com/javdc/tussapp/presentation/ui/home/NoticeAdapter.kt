@@ -1,11 +1,11 @@
 package com.javdc.tussapp.presentation.ui.home
 
 import android.content.Intent
-import android.net.Uri
 import android.util.Base64
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
@@ -69,7 +69,7 @@ class NoticeAdapter: ListAdapter<NoticeBo, NoticeAdapter.NoticeViewHolder>(notic
                     }
                 item.url?.let { url ->
                     root.setOnClickListener {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                        val intent = Intent(Intent.ACTION_VIEW, url.toUri())
                         ContextCompat.startActivity(root.context, intent, null)
                     }
                 }
@@ -91,7 +91,7 @@ class NoticeAdapter: ListAdapter<NoticeBo, NoticeAdapter.NoticeViewHolder>(notic
 
                 item.url?.let { url ->
                     root.setOnClickListener {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                        val intent = Intent(Intent.ACTION_VIEW, url.toUri())
                         ContextCompat.startActivity(root.context, intent, null)
                     }
                 }

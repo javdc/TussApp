@@ -12,8 +12,8 @@ java {
     targetCompatibility = AppConfig.javaTargetCompatibility
 }
 
-kotlin {
-    jvmToolchain(AppConfig.kotlinJvmToolchainJdkVersion)
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    kotlinOptions.jvmTarget = AppConfig.kotlinJvmTarget
 }
 
 dependencies {
