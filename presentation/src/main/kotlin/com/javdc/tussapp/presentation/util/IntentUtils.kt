@@ -6,6 +6,7 @@ import android.net.Uri
 import androidx.browser.customtabs.CustomTabsIntent
 import co.touchlab.kermit.Logger
 import java.net.URLEncoder
+import androidx.core.net.toUri
 
 fun openPositionInMap(context: Context?, latLng: Pair<Double, Double>, pointName: String?): Boolean {
     return try {
@@ -13,7 +14,7 @@ fun openPositionInMap(context: Context?, latLng: Pair<Double, Double>, pointName
             append("geo:${latLng.first},${latLng.second}")
             pointName?.let { append("?q=${URLEncoder.encode(pointName, "utf-8")}") }
         }
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(locationUriString))
+        val intent = Intent(Intent.ACTION_VIEW, locationUriString.toUri())
         context!!.startActivity(intent)
         true
 

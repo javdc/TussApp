@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import com.javdc.tussapp.common.util.tryOrNull
 import com.javdc.tussapp.data.remote.api.AuthService
 import com.javdc.tussapp.data.remote.model.TokenResponseDto
+import androidx.core.content.edit
 
 interface TokenDataSource {
     fun getAccessToken(): String?
@@ -35,12 +36,12 @@ class TokenDataSourceImpl(
             }
 
         val now = System.currentTimeMillis()
-        sharedPreferences.edit()
-            .putString(KEY_ACCESS_TOKEN, response?.accessToken)
-            .putString(KEY_REFRESH_TOKEN, response?.refreshToken)
-            .putLong(KEY_ACCESS_TOKEN_EXPIRY, response?.expiresIn?.let { now + it * 1000L } ?: Long.MAX_VALUE)
-            .putLong(KEY_REFRESH_TOKEN_EXPIRY, response?.refreshExpiresIn?.takeIf { it > 0 }?.let { now + it * 1000L } ?: Long.MAX_VALUE)
-            .apply()
+        sharedPreferences.edit {
+            putString(KEY_ACCESS_TOKEN, response?.accessToken)
+            putString(KEY_REFRESH_TOKEN, response?.refreshToken)
+            putLong(KEY_ACCESS_TOKEN_EXPIRY, response?.expiresIn?.let { now + it * 1000L } ?: Long.MAX_VALUE)
+            putLong(KEY_REFRESH_TOKEN_EXPIRY, response?.refreshExpiresIn?.takeIf { it > 0 }?.let { now + it * 1000L } ?: Long.MAX_VALUE)
+        }
 
         return response?.accessToken
     }
@@ -72,10 +73,7 @@ class TokenDataSourceImpl(
         private const val KEY_REFRESH_TOKEN = "refresh_token"
         private const val KEY_ACCESS_TOKEN_EXPIRY = "access_token_expiry"
         private const val KEY_REFRESH_TOKEN_EXPIRY = "refresh_token_expiry"
-
-        // Renew a bit before the real expiry so requests in flight don't hit a 401
-        private const val EXPIRY_MARGIN_MILLIS = 30_000L
-
+        private const val EXPIRY_MARGIN_MILLIS = 30_000L // Renew a bit before the real expiry so requests in flight don't hit a 401
         private const val OAUTH_CLIENT_ID = "APPTUSSAM"
         private const val OAUTH_CLIENT_SECRET = "8472a9bc-6114-4975-bc35-7267977c8850"
         private const val OAUTH_USERNAME = "infotus-usermobile@tussam.es"

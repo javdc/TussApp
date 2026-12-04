@@ -9,8 +9,6 @@ plugins {
     id("com.google.dagger.hilt.android")
 }
 
-// Release signing is read from keystore.properties (git-ignored). Without that file,
-// release builds are left unsigned.
 val keystoreProperties = Properties().apply {
     val file = rootProject.file("keystore.properties")
     if (file.exists()) file.inputStream().use { load(it) }

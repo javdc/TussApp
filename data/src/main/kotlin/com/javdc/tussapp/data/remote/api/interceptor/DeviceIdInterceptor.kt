@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import okhttp3.Interceptor
 import okhttp3.Response
 import java.util.UUID
+import androidx.core.content.edit
 
 /**
  * The TUSSAM API rejects requests without a "deviceid" header with
@@ -26,7 +27,7 @@ class DeviceIdInterceptor(private val sharedPreferences: SharedPreferences) : In
     private fun getOrCreateUuid(): String =
         sharedPreferences.getString(KEY_DEVICE_UUID, null)
             ?: UUID.randomUUID().toString().also {
-                sharedPreferences.edit().putString(KEY_DEVICE_UUID, it).apply()
+                sharedPreferences.edit { putString(KEY_DEVICE_UUID, it) }
             }
 
     private companion object {

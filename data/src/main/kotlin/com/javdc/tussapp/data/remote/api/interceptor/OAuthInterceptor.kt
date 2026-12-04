@@ -10,11 +10,7 @@ class OAuthInterceptor(private val tokenDataSource: TokenDataSource): Intercepto
 
     override fun intercept(chain: Interceptor.Chain): Response {
         val originalRequest = chain.request()
-
-        // No token stored, or it has expired: get a new one before the request instead of
-        // waiting for a 401 (which costs an extra round trip per request).
         val token = tokenDataSource.getAccessToken() ?: renewToken(failedToken = null)
-
         val response = chain.proceed(originalRequest.withToken(token))
 
         if (response.code == 401) {
@@ -27,9 +23,7 @@ class OAuthInterceptor(private val tokenDataSource: TokenDataSource): Intercepto
     }
 
     /**
-     * Only one thread renews the token at a time. On app start several requests are launched in
-     * parallel (dates, cards, notices...); without this lock each of them made its own login request.
-     * Threads that were waiting reuse the token obtained by the first one.
+     * Serializes token refreshes so concurrent requests reuse the first refreshed token.
      */
     private fun renewToken(failedToken: String?): String? = synchronized(lock) {
         val current = tokenDataSource.getAccessToken()
