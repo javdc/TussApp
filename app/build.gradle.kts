@@ -1,12 +1,11 @@
 import com.javdc.tussapp.AppConfig
-import com.javdc.tussapp.dependencies.Versions
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
 
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-    id("com.google.devtools.ksp")
-    id("com.google.dagger.hilt.android")
+    alias(libs.plugins.androidApplication)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.hiltAndroid)
 }
 
 val keystoreProperties = Properties().apply {
@@ -58,12 +57,14 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = AppConfig.kotlinJvmTarget
-    }
-
     buildFeatures {
         buildConfig = true
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.fromTarget(AppConfig.kotlinJvmTarget))
     }
 }
 
@@ -73,11 +74,11 @@ dependencies {
     implementation(project(":domain"))
     implementation(project(":presentation"))
 
-    implementation("com.google.android.material:material:${Versions.materialVersion}")
-    debugImplementation("com.squareup.leakcanary:leakcanary-android:${Versions.leakCanaryVersion}")
+    implementation(libs.material)
+    debugImplementation(libs.leakcanary.android)
 
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:${Versions.desugarJdkLibsVersion}")
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
 
-    implementation("com.google.dagger:hilt-android:${Versions.hiltVersion}")
-    ksp("com.google.dagger:hilt-compiler:${Versions.hiltVersion}")
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
 }

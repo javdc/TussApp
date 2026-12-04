@@ -1,10 +1,9 @@
 import com.javdc.tussapp.AppConfig
-import com.javdc.tussapp.dependencies.Versions
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("java-library")
-    id("org.jetbrains.kotlin.jvm")
-    id("kotlin")
+    alias(libs.plugins.kotlinJvm)
 }
 
 java {
@@ -12,10 +11,12 @@ java {
     targetCompatibility = AppConfig.javaTargetCompatibility
 }
 
-tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-    kotlinOptions.jvmTarget = AppConfig.kotlinJvmTarget
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.fromTarget(AppConfig.kotlinJvmTarget))
+    }
 }
 
 dependencies {
-    implementation("co.touchlab:kermit:${Versions.kermitVersion}")
+    implementation(libs.kermit)
 }
