@@ -1,39 +1,38 @@
 package com.javdc.tussapp.data.local.datasource
 
-import com.javdc.tussapp.data.local.dao.DateVersionDao
-import com.javdc.tussapp.data.local.mapper.toBo
-import com.javdc.tussapp.data.local.mapper.toDbo
-import com.javdc.tussapp.data.local.model.DateVersionDbo
-import com.javdc.tussapp.domain.model.DateVersionBo
+import com.javdc.tussapp.data.local.dao.DateVersionDAO
+import com.javdc.tussapp.data.local.mapper.toDomain
+import com.javdc.tussapp.data.local.mapper.toDBO
+import com.javdc.tussapp.data.local.model.DateVersionDBO
+import com.javdc.tussapp.domain.model.DateVersion
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
 
 interface DateLocalDataSource {
-    suspend fun getDateVersions(): List<DateVersionBo>
-    fun getDateVersionsFlow(): Flow<List<DateVersionBo>>
-    suspend fun deleteAllAndInsertDateVersions(dateVersions: List<DateVersionBo>)
-    suspend fun getDateVersion(date: LocalDate): DateVersionDbo?
+    suspend fun getDateVersions(): List<DateVersion>
+    fun getDateVersionsFlow(): Flow<List<DateVersion>>
+    suspend fun deleteAllAndInsertDateVersions(dateVersions: List<DateVersion>)
+    suspend fun getDateVersion(date: LocalDate): DateVersionDBO?
     suspend fun getVersion(date: LocalDate): Int?
 }
 
 class DateLocalDataSourceImpl(
-    private val dateVersionDao: DateVersionDao,
+    private val dateVersionDAO: DateVersionDAO,
 ) : DateLocalDataSource {
 
-    override suspend fun getDateVersions(): List<DateVersionBo> =
-        dateVersionDao.getDateVersions().map { it.toBo() }
+    override suspend fun getDateVersions(): List<DateVersion> =
+        dateVersionDAO.getDateVersions().map { it.toDomain() }
 
-    override fun getDateVersionsFlow(): Flow<List<DateVersionBo>> =
-        dateVersionDao.getDateVersionsFlow().map { list -> list.map { it.toBo() } }
+    override fun getDateVersionsFlow(): Flow<List<DateVersion>> =
+        dateVersionDAO.getDateVersionsFlow().map { list -> list.map { it.toDomain() } }
 
-    override suspend fun deleteAllAndInsertDateVersions(dateVersions: List<DateVersionBo>) =
-        dateVersionDao.insert(dateVersions.map {it.toDbo() })
+    override suspend fun deleteAllAndInsertDateVersions(dateVersions: List<DateVersion>) =
+        dateVersionDAO.insert(dateVersions.map { it.toDBO() })
 
     override suspend fun getDateVersion(date: LocalDate) =
-        dateVersionDao.getDateVersion(date.toString())
+        dateVersionDAO.getDateVersion(date.toString())
 
     override suspend fun getVersion(date: LocalDate) =
-        dateVersionDao.getVersion(date.toString())
-
+        dateVersionDAO.getVersion(date.toString())
 }

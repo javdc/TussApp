@@ -21,7 +21,7 @@ fun View.applySafeInsets(
     ignoreLeft: Boolean = false,
     ignoreTop: Boolean = false,
     ignoreRight: Boolean = false,
-    ignoreBottom: Boolean = false
+    ignoreBottom: Boolean = false,
 ) {
     val initialPaddingLeft = paddingLeft
     val initialPaddingTop = paddingTop
@@ -34,7 +34,7 @@ fun View.applySafeInsets(
             left = initialPaddingLeft + (if (ignoreLeft) 0 else insets.left),
             top = initialPaddingTop + (if (ignoreTop) 0 else insets.top),
             right = initialPaddingRight + (if (ignoreRight) 0 else insets.right),
-            bottom = initialPaddingBottom + (if (ignoreBottom) 0 else insets.bottom)
+            bottom = initialPaddingBottom + (if (ignoreBottom) 0 else insets.bottom),
         )
 
         // Return the window insets without the consumed insets
@@ -51,8 +51,8 @@ fun View.applySafeInsets(
                         if (ignoreLeft) originalTypeInsets.left else 0,
                         if (ignoreTop) originalTypeInsets.top else 0,
                         if (ignoreRight) originalTypeInsets.right else 0,
-                        if (ignoreBottom) originalTypeInsets.bottom else 0
-                    )
+                        if (ignoreBottom) originalTypeInsets.bottom else 0,
+                    ),
                 )
             }
         }

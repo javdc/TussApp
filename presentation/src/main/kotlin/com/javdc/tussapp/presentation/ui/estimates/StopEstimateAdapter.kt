@@ -7,14 +7,16 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.javdc.tussapp.presentation.R
 import com.javdc.tussapp.presentation.databinding.RowStopEstimateBinding
-import com.javdc.tussapp.presentation.model.StopEstimateVo
+import com.javdc.tussapp.presentation.model.StopEstimateVO
 import com.javdc.tussapp.presentation.util.getFormattedTimeLeftString
 
-class StopEstimateAdapter: ListAdapter<StopEstimateVo, StopEstimateAdapter.ViewHolder>(stopEstimateDiffCallback) {
+class StopEstimateAdapter : ListAdapter<StopEstimateVO, StopEstimateAdapter.ViewHolder>(stopEstimateDiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = RowStopEstimateBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
+            LayoutInflater.from(parent.context),
+            parent,
+            false,
         )
         return ViewHolder(binding)
     }
@@ -26,7 +28,7 @@ class StopEstimateAdapter: ListAdapter<StopEstimateVo, StopEstimateAdapter.ViewH
 
     inner class ViewHolder(private val binding: RowStopEstimateBinding) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: StopEstimateVo) {
+        fun bind(item: StopEstimateVO) {
             binding.apply {
                 stopEstimateLineCodeTextView.text = item.lineLabel ?: root.context.getString(R.string.unknown)
                 stopEstimateLineCodeTextView.background.mutate().setTint(item.lineColor)
@@ -35,17 +37,15 @@ class StopEstimateAdapter: ListAdapter<StopEstimateVo, StopEstimateAdapter.ViewH
                 stopEstimateTimeLeftTextView.text = getFormattedTimeLeftString(root.context, item.seconds)
             }
         }
-
     }
 
     private companion object {
-        private val stopEstimateDiffCallback = object : DiffUtil.ItemCallback<StopEstimateVo>() {
-            override fun areItemsTheSame(oldItem: StopEstimateVo, newItem: StopEstimateVo): Boolean =
+        private val stopEstimateDiffCallback = object : DiffUtil.ItemCallback<StopEstimateVO>() {
+            override fun areItemsTheSame(oldItem: StopEstimateVO, newItem: StopEstimateVO): Boolean =
                 oldItem.vehicle == newItem.vehicle
 
-            override fun areContentsTheSame(oldItem: StopEstimateVo, newItem: StopEstimateVo): Boolean =
+            override fun areContentsTheSame(oldItem: StopEstimateVO, newItem: StopEstimateVO): Boolean =
                 oldItem == newItem
         }
     }
-
 }

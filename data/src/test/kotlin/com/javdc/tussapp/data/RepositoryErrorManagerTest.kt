@@ -44,5 +44,4 @@ class RepositoryErrorManagerTest {
             assert(asyncResult is AsyncResult.Loading)
         }
     }
-
 }

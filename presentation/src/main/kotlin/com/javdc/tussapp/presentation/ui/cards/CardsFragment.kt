@@ -64,7 +64,7 @@ class CardsFragment : BaseFragment<FragmentCardsBinding>(FragmentCardsBinding::i
             adapter = CardAdapter(
                 onClickEdit = {
                     findNavController().safeNavigate(
-                        CardsFragmentDirections.actionCardsFragmentToAddEditCardDialog(true, it.cardNumber.toString(), it.customName)
+                        CardsFragmentDirections.actionCardsFragmentToAddEditCardDialog(true, it.cardNumber.toString(), it.customName),
                     )
                 },
                 onClickDelete = {
@@ -76,7 +76,7 @@ class CardsFragment : BaseFragment<FragmentCardsBinding>(FragmentCardsBinding::i
                     ) { _, _ ->
                         viewModel.removeCardStatusFromLocal(it.cardNumber)
                     }
-                }
+                },
             )
             cardsRecyclerView.adapter = adapter
             cardsSwipeRefreshLayout.setOnRefreshListener {
@@ -89,7 +89,7 @@ class CardsFragment : BaseFragment<FragmentCardsBinding>(FragmentCardsBinding::i
         binding?.apply {
             cardsAddFloatingActionButton.setOnClickListener {
                 findNavController().safeNavigate(
-                    CardsFragmentDirections.actionCardsFragmentToAddEditCardDialog()
+                    CardsFragmentDirections.actionCardsFragmentToAddEditCardDialog(),
                 )
             }
         }
@@ -120,5 +120,4 @@ class CardsFragment : BaseFragment<FragmentCardsBinding>(FragmentCardsBinding::i
             }
         }
     }
-
 }

@@ -13,7 +13,6 @@ import co.touchlab.kermit.Logger
 fun NavController.safeNavigate(directions: NavDirections, navOptions: NavOptions? = null) {
     try {
         navigate(directions, navOptions)
-
     } catch (e: Throwable) {
         Logger.e("Caught exception when trying to navigate to direction", e, "safeNavigate")
     }
@@ -26,7 +25,6 @@ fun NavController.safeNavigate(directions: NavDirections, navOptions: NavOptions
 fun NavController.safeNavigate(directions: NavDirections, navigatorExtras: Navigator.Extras) {
     try {
         navigate(directions, navigatorExtras)
-
     } catch (e: Throwable) {
         Logger.e("Caught exception when trying to navigate to direction", e, "safeNavigate")
     }

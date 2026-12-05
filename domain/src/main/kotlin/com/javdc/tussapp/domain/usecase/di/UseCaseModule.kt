@@ -141,5 +141,4 @@ object UseCaseModule {
     @Provides
     fun provideGetAvailableDatesUseCase(dateRepository: DateRepository): GetAvailableDatesUseCase =
         GetAvailableDatesUseCaseImpl(dateRepository)
-
 }

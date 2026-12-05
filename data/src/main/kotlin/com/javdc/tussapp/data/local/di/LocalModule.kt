@@ -3,10 +3,10 @@ package com.javdc.tussapp.data.local.di
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.room.Room
-import com.javdc.tussapp.data.local.dao.CardDao
-import com.javdc.tussapp.data.local.dao.DateVersionDao
-import com.javdc.tussapp.data.local.dao.FavoriteStopDao
-import com.javdc.tussapp.data.local.dao.StopDao
+import com.javdc.tussapp.data.local.dao.CardDAO
+import com.javdc.tussapp.data.local.dao.DateVersionDAO
+import com.javdc.tussapp.data.local.dao.FavoriteStopDAO
+import com.javdc.tussapp.data.local.dao.StopDAO
 import com.javdc.tussapp.data.local.database.AppDatabase
 import com.javdc.tussapp.data.local.datasource.CardLocalDataSource
 import com.javdc.tussapp.data.local.datasource.CardLocalDataSourceImpl
@@ -41,42 +41,41 @@ object LocalModule {
 
     @Provides
     @Singleton
-    fun provideCardStatusDao(database: AppDatabase): CardDao =
-        database.cardStatusDao()
+    fun provideCardStatusDAO(database: AppDatabase): CardDAO =
+        database.cardStatusDAO()
 
     @Provides
     @Singleton
-    fun provideDateVersionDao(database: AppDatabase): DateVersionDao =
-        database.dateVersionDao()
+    fun provideDateVersionDAO(database: AppDatabase): DateVersionDAO =
+        database.dateVersionDAO()
 
     @Provides
     @Singleton
-    fun provideFavoriteStopDao(database: AppDatabase): FavoriteStopDao =
-        database.favoriteStopDao()
+    fun provideFavoriteStopDAO(database: AppDatabase): FavoriteStopDAO =
+        database.favoriteStopDAO()
 
     @Provides
     @Singleton
-    fun provideStopDao(database: AppDatabase): StopDao =
-        database.stopDao()
+    fun provideStopDAO(database: AppDatabase): StopDAO =
+        database.stopDAO()
 
     @Provides
     @Singleton
-    fun provideCardStatusLocalDataSource(cardDao: CardDao): CardLocalDataSource =
-        CardLocalDataSourceImpl(cardDao)
+    fun provideCardStatusLocalDataSource(cardDAO: CardDAO): CardLocalDataSource =
+        CardLocalDataSourceImpl(cardDAO)
 
     @Provides
     @Singleton
-    fun provideDateLocalDataSource(dateVersionDao: DateVersionDao): DateLocalDataSource =
-        DateLocalDataSourceImpl(dateVersionDao)
+    fun provideDateLocalDataSource(dateVersionDAO: DateVersionDAO): DateLocalDataSource =
+        DateLocalDataSourceImpl(dateVersionDAO)
 
     @Provides
     @Singleton
-    fun provideFavoriteStopLocalDataSource(favoriteStopDao: FavoriteStopDao): FavoriteStopLocalDataSource =
-        FavoriteStopLocalDataSourceImpl(favoriteStopDao)
+    fun provideFavoriteStopLocalDataSource(favoriteStopDAO: FavoriteStopDAO): FavoriteStopLocalDataSource =
+        FavoriteStopLocalDataSourceImpl(favoriteStopDAO)
 
     @Provides
     @Singleton
-    fun provideStopLocalDataSource(stopDao: StopDao, sharedPreferences: SharedPreferences): StopLocalDataSource =
-        StopLocalDataSourceImpl(stopDao, sharedPreferences)
-
+    fun provideStopLocalDataSource(stopDAO: StopDAO, sharedPreferences: SharedPreferences): StopLocalDataSource =
+        StopLocalDataSourceImpl(stopDAO, sharedPreferences)
 }

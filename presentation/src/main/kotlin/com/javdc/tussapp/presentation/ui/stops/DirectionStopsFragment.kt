@@ -59,7 +59,7 @@ class DirectionStopsFragment : BaseFragment<FragmentDirectionStopsBinding>(Fragm
         safeLet(
             arguments?.getInt(LINE_ID_ARG),
             arguments?.getInt(DIRECTION_ARG),
-            arguments?.getSerializableCompat(DATE_ARG, LocalDateTime::class.java)
+            arguments?.getSerializableCompat(DATE_ARG, LocalDateTime::class.java),
         ) { lineId, direction, date ->
             viewModel.fetchStopsIfNeeded(lineId, direction, date)
         }
@@ -79,5 +79,4 @@ class DirectionStopsFragment : BaseFragment<FragmentDirectionStopsBinding>(Fragm
                 }
             }
     }
-
 }

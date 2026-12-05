@@ -26,7 +26,13 @@ fun Fragment.showToast(text: String?, duration: Int = Toast.LENGTH_SHORT) {
     Toast.makeText(context ?: return, text ?: return, duration).show()
 }
 
-fun Fragment.showSimpleDialog(@StringRes title: Int?, @StringRes message: Int?, @StringRes positiveText: Int? = null, @StringRes negativeText: Int? = null, onClickListener: DialogInterface.OnClickListener? = null) {
+fun Fragment.showSimpleDialog(
+    @StringRes title: Int?,
+    @StringRes message: Int?,
+    @StringRes positiveText: Int? = null,
+    @StringRes negativeText: Int? = null,
+    onClickListener: DialogInterface.OnClickListener? = null,
+) {
     showSimpleDialog(
         title = title?.let { getString(it) },
         message = message?.let { getString(it) },
@@ -36,7 +42,13 @@ fun Fragment.showSimpleDialog(@StringRes title: Int?, @StringRes message: Int?, 
     )
 }
 
-fun Fragment.showSimpleDialog(title: String?, message: String?, positiveText: String? = null, negativeText: String? = null, onClickListener: DialogInterface.OnClickListener? = null) {
+fun Fragment.showSimpleDialog(
+    title: String?,
+    message: String?,
+    positiveText: String? = null,
+    negativeText: String? = null,
+    onClickListener: DialogInterface.OnClickListener? = null,
+) {
     MaterialAlertDialogBuilder(context ?: return).apply {
         title?.let { setTitle(it) }
         message?.let { setMessage(it) }

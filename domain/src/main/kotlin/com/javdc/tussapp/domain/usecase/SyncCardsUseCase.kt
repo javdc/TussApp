@@ -11,8 +11,6 @@ class SyncCardsUseCaseImpl(
     private val repository: CardRepository,
 ) : SyncCardsUseCase {
 
-    override suspend operator fun invoke(): AsyncResult<Unit> {
-        return repository.syncCardsInLocal()
-    }
-
+    override suspend operator fun invoke(): AsyncResult<Unit> =
+        repository.syncCardsInLocal()
 }

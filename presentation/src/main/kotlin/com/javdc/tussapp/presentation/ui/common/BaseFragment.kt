@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.viewbinding.ViewBinding
 
-abstract class BaseFragment<VB: ViewBinding>(private val inflate: (LayoutInflater, ViewGroup?, Boolean) -> VB) : Fragment() {
+abstract class BaseFragment<VB : ViewBinding>(private val inflate: (LayoutInflater, ViewGroup?, Boolean) -> VB) : Fragment() {
 
     protected var binding: VB? = null
 
@@ -20,5 +20,4 @@ abstract class BaseFragment<VB: ViewBinding>(private val inflate: (LayoutInflate
         binding = null
         super.onDestroyView()
     }
-
 }

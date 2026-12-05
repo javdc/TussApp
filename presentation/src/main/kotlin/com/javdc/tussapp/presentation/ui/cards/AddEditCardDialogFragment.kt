@@ -29,13 +29,12 @@ class AddEditCardDialogFragment : BaseDialogFragment<DialogAddCardBinding>(Dialo
     private val positiveButton: Button?
         get() = (dialog as? AlertDialog)?.getButton(Dialog.BUTTON_POSITIVE)
 
-    override fun createDialog(): Dialog {
-        return MaterialAlertDialogBuilder(requireActivity())
+    override fun createDialog(): Dialog =
+        MaterialAlertDialogBuilder(requireActivity())
             .setView(binding?.root)
             .setTitle(if (args.isEdition) R.string.edit_card_dialog_title else R.string.add_card_dialog_title)
             .setPositiveButton(if (args.isEdition) R.string.action_save else R.string.action_add, null) // We set listener later to prevent undesired dismiss
             .create()
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -62,7 +61,7 @@ class AddEditCardDialogFragment : BaseDialogFragment<DialogAddCardBinding>(Dialo
                 addCardCardNumberTextInputEditText.text?.toString()?.toLongOrNull()?.let { cardNumber ->
                     viewModel.addCardToLocal(
                         cardNumber = cardNumber,
-                        customName = addCardCustomNameTextInputEditText.text?.toString()
+                        customName = addCardCustomNameTextInputEditText.text?.toString(),
                     )
                 } ?: run {
                     addCardCardNumberTextInputLayout.error = getString(R.string.error_add_card_empty)
@@ -83,7 +82,8 @@ class AddEditCardDialogFragment : BaseDialogFragment<DialogAddCardBinding>(Dialo
                         positiveButton?.isEnabled = true
                         binding?.apply {
                             addCardLinearProgressIndicator.hide()
-                            addCardCardNumberTextInputLayout.error = (result.error as? AsyncError.ServerError)?.errorMessage?.takeIfNotBlank() ?: getString(R.string.error_add_card)
+                            addCardCardNumberTextInputLayout.error =
+                                (result.error as? AsyncError.ServerError)?.errorMessage?.takeIfNotBlank() ?: getString(R.string.error_add_card)
                         }
                     }
                     is AsyncResult.Success -> {
@@ -96,5 +96,4 @@ class AddEditCardDialogFragment : BaseDialogFragment<DialogAddCardBinding>(Dialo
             }
         }
     }
-
 }

@@ -29,7 +29,6 @@ class SyncStopsForTodayUseCaseImpl(
             AsyncResult.Success(Unit)
         }
     }
-
 }
 
 class NoVersionForTodayError : AsyncError.CustomError()

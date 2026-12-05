@@ -120,7 +120,7 @@ class LinesFragment : BaseFragment<FragmentLinesBinding>(FragmentLinesBinding::i
             setUpExitAndReenterTransitionsForContainerTransform()
             findNavController().safeNavigate(
                 LinesFragmentDirections.actionLinesFragmentToStopsFragment(line, viewModel.selectedDateTime.toString()),
-                FragmentNavigatorExtras(view to getString(R.string.line_directions_transition_name))
+                FragmentNavigatorExtras(view to getString(R.string.line_directions_transition_name)),
             )
         }
         binding?.linesRecyclerView?.adapter = adapter
@@ -184,5 +184,4 @@ class LinesFragment : BaseFragment<FragmentLinesBinding>(FragmentLinesBinding::i
             text = time.format(DateTimeFormatter.ofPattern(getString(R.string.date_format_hours_minutes)))
         }
     }
-
 }

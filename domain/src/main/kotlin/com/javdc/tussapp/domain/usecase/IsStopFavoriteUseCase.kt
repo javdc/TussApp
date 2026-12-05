@@ -8,8 +8,6 @@ interface IsStopFavoriteUseCase {
 }
 
 class IsStopFavoriteUseCaseImpl(private val repository: FavoriteStopRepository) : IsStopFavoriteUseCase {
-    override suspend operator fun invoke(code: Int): Flow<Boolean> {
-        return repository.isStopFavorite(code)
-    }
-
+    override suspend operator fun invoke(code: Int): Flow<Boolean> =
+        repository.isStopFavorite(code)
 }

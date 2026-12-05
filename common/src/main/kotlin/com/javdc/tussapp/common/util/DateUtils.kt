@@ -10,14 +10,11 @@ val serverZoneId: ZoneId = ZoneId.of("Europe/Madrid")
 val serverDateTimeFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm:ss")
 val serverDateFormatter: DateTimeFormatter = DateTimeFormatter.ofPattern("dd-MM-yyyy")
 
-fun LocalDate.toEpochMilliseconds(timeZone: ZoneId = serverZoneId): Long {
-    return this.atStartOfDay().toEpochMilliseconds(timeZone)
-}
+fun LocalDate.toEpochMilliseconds(timeZone: ZoneId = serverZoneId): Long =
+    this.atStartOfDay().toEpochMilliseconds(timeZone)
 
-fun LocalDateTime.toEpochMilliseconds(timeZone: ZoneId = serverZoneId): Long {
-    return this.atZone(timeZone).toInstant().toEpochMilli()
-}
+fun LocalDateTime.toEpochMilliseconds(timeZone: ZoneId = serverZoneId): Long =
+    this.atZone(timeZone).toInstant().toEpochMilli()
 
-fun Long.toLocalDateTime(timeZone: ZoneId = serverZoneId): LocalDateTime {
-    return Instant.ofEpochMilli(this).atZone(timeZone).toLocalDateTime()
-}
+fun Long.toLocalDateTime(timeZone: ZoneId = serverZoneId): LocalDateTime =
+    Instant.ofEpochMilli(this).atZone(timeZone).toLocalDateTime()

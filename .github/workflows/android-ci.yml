@@ -1,0 +1,246 @@
+name: Android CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  JAVA_VERSION: '17'
+
+jobs:
+  build_and_test:
+    name: Build and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          validate-wrappers: true
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: 'platform-tools platforms;android-37.0'
+
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --console=plain --stacktrace
+
+      - name: Run unit tests
+        run: ./gradlew test --console=plain --stacktrace
+
+      - name: Run Android Lint
+        run: ./gradlew lintDebug --console=plain --stacktrace
+
+      - name: Assemble release
+        run: ./gradlew assembleRelease --console=plain --stacktrace
+
+      - name: Upload test and lint reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports
+          path: |
+            **/build/test-results/**
+            **/build/reports/tests/**
+            **/build/reports/lint-results-*
+          if-no-files-found: warn
+          retention-days: 7
+          overwrite: true
+
+  formatting:
+    name: Formatting
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          validate-wrappers: true
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: 'platform-tools platforms;android-37.0'
+
+      - name: Check formatting
+        id: formatting
+        run: |
+          set -o pipefail
+          ./gradlew spotlessCheck --continue --console=plain --stacktrace 2>&1 | tee "${RUNNER_TEMP}/spotless-check.log"
+
+      - name: Upload Spotless log
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: spotless-log
+          path: ${{ runner.temp }}/spotless-check.log
+          if-no-files-found: warn
+          retention-days: 7
+          overwrite: true
+
+      - name: Replace Spotless comment on PR
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.formatting.outcome == 'failure' && !github.event.pull_request.head.repo.fork && github.actor != 'dependabot[bot]' }}
+        continue-on-error: true
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const logPath = `${process.env.RUNNER_TEMP}/spotless-check.log`;
+            const output = fs.existsSync(logPath) ? fs.readFileSync(logPath, 'utf8') : '';
+            const marker = 'The following files had format violations:';
+
+            let issues;
+            if (output.includes(marker)) {
+              const blocks = [];
+              let index = output.indexOf(marker);
+              while (index !== -1) {
+                const start = index + marker.length;
+                const endCandidates = [
+                  output.indexOf('\n* Try:', start),
+                  output.indexOf('\nBUILD FAILED', start),
+                ].filter((candidate) => candidate !== -1);
+                const end = endCandidates.length > 0 ? Math.min(...endCandidates) : output.length;
+
+                blocks.push(output.slice(start, end).trim());
+                index = output.indexOf(marker, end);
+              }
+              issues = `${marker}\n${blocks.join('\n\n')}`.trim();
+            } else {
+              issues = output.trim();
+            }
+
+            const maxChars = 60000;
+            if (issues.length > maxChars) {
+              issues = `${issues.slice(0, maxChars)}\n... (truncated)`;
+            }
+
+            // Keep any Markdown code fences in the log from closing our fence.
+            issues = issues.replace(/```/g, "'''");
+
+            const { owner, repo } = context.repo;
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const body = [
+              '<!-- spotless-formatting-issues -->',
+              '### 🐵 Spotless formatting issues found 🍌',
+              '',
+              '`./gradlew spotlessCheck` failed. Run `./gradlew spotlessApply`, review the changes, and commit them.',
+              '',
+              `[View the failed job](${runUrl})`,
+              '',
+              '<details>',
+              '<summary>Spotless output</summary>',
+              '',
+              '```text',
+              issues || 'No Spotless output was captured. See the `Formatting` job log.',
+              '```',
+              '',
+              '</details>',
+            ].join('\n');
+
+            const prNumber = context.payload.pull_request?.number;
+            if (!prNumber) {
+              core.warning('No pull request number found; skipping Spotless PR comment.');
+              return;
+            }
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: prNumber,
+              per_page: 100,
+            });
+            const previous = comments.filter((comment) =>
+              comment.body?.includes('<!-- spotless-formatting-issues -->') &&
+              comment.user?.type === 'Bot'
+            );
+
+            // Delete the old comment(s) so the new one lands below the latest commits.
+            for (const comment of previous) {
+              try {
+                await github.rest.issues.deleteComment({
+                  owner,
+                  repo,
+                  comment_id: comment.id,
+                });
+              } catch (error) {
+                core.warning(`Could not delete Spotless comment ${comment.id}: ${error.message}`);
+              }
+            }
+
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: prNumber,
+              body,
+            });
+
+      - name: Remove stale Spotless comments
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.formatting.outcome == 'success' && !github.event.pull_request.head.repo.fork && github.actor != 'dependabot[bot]' }}
+        continue-on-error: true
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const prNumber = context.payload.pull_request?.number;
+            if (!prNumber) {
+              return;
+            }
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: prNumber,
+              per_page: 100,
+            });
+            const stale = comments.filter((comment) =>
+              comment.body?.includes('<!-- spotless-formatting-issues -->') &&
+              comment.user?.type === 'Bot'
+            );
+
+            for (const comment of stale) {
+              try {
+                await github.rest.issues.deleteComment({
+                  owner,
+                  repo,
+                  comment_id: comment.id,
+                });
+              } catch (error) {
+                core.warning(`Could not delete Spotless comment ${comment.id}: ${error.message}`);
+              }
+            }

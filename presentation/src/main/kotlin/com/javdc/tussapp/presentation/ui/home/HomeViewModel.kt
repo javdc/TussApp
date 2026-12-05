@@ -4,9 +4,9 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.javdc.tussapp.domain.model.FavoriteStopBo
-import com.javdc.tussapp.domain.model.NoticeBo
-import com.javdc.tussapp.domain.model.StopBo
+import com.javdc.tussapp.domain.model.FavoriteStop
+import com.javdc.tussapp.domain.model.Notice
+import com.javdc.tussapp.domain.model.Stop
 import com.javdc.tussapp.domain.usecase.GetFavoriteStopsUseCase
 import com.javdc.tussapp.domain.usecase.GetNoticesUseCase
 import com.javdc.tussapp.domain.usecase.GetStopsWithLinesFromLocalUseCase
@@ -28,20 +28,20 @@ class HomeViewModel @Inject constructor(
     private val getStopsWithLinesFromLocalUseCase: GetStopsWithLinesFromLocalUseCase,
 ) : ViewModel() {
 
-    private val _noticesLiveData = MutableLiveData<AsyncResult<List<NoticeBo>>>()
-    val noticesLiveData: LiveData<AsyncResult<List<NoticeBo>>>
+    private val _noticesLiveData = MutableLiveData<AsyncResult<List<Notice>>>()
+    val noticesLiveData: LiveData<AsyncResult<List<Notice>>>
         get() = _noticesLiveData
 
-    private val _favoriteStopsLiveData = MutableLiveData<List<FavoriteStopBo>>()
-    val favoriteStopsLiveData: LiveData<List<FavoriteStopBo>>
+    private val _favoriteStopsLiveData = MutableLiveData<List<FavoriteStop>>()
+    val favoriteStopsLiveData: LiveData<List<FavoriteStop>>
         get() = _favoriteStopsLiveData
 
-    private val _stopSuggestionsLiveData = MutableLiveData<List<StopBo>>()
-    val stopSuggestionsLiveData: LiveData<List<StopBo>>
+    private val _stopSuggestionsLiveData = MutableLiveData<List<Stop>>()
+    val stopSuggestionsLiveData: LiveData<List<Stop>>
         get() = _stopSuggestionsLiveData
 
     private var lastNoticesUpdateMillis: Long? = null
-    private var stops: List<StopBo> = emptyList()
+    private var stops: List<Stop> = emptyList()
     private var lastStopsSearchQuery: String = ""
     private var searchSuggestionsJob: Job? = null
 
@@ -114,5 +114,4 @@ class HomeViewModel @Inject constructor(
     private companion object {
         private const val NOTICES_UPDATE_TIME_MILLIS = 300000 // 5 minutes
     }
-
 }

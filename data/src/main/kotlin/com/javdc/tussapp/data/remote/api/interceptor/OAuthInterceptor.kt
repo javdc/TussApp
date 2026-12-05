@@ -6,7 +6,7 @@ import okhttp3.Interceptor
 import okhttp3.Request
 import okhttp3.Response
 
-class OAuthInterceptor(private val tokenDataSource: TokenDataSource): Interceptor {
+class OAuthInterceptor(private val tokenDataSource: TokenDataSource) : Interceptor {
 
     override fun intercept(chain: Interceptor.Chain): Response {
         val originalRequest = chain.request()
@@ -35,12 +35,14 @@ class OAuthInterceptor(private val tokenDataSource: TokenDataSource): Intercepto
     }
 
     private fun Request.withToken(token: String?): Request =
-        if (token.isNullOrBlank()) this
-        else newBuilder().header("Authorization", "Bearer $token").build()
+        if (token.isNullOrBlank()) {
+            this
+        } else {
+            newBuilder().header("Authorization", "Bearer $token").build()
+        }
 
     private companion object {
         // Shared by all instances (Hilt doesn't scope the interceptor as a singleton)
         private val lock = Any()
     }
-
 }

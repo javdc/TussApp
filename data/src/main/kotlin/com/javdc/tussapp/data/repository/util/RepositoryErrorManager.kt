@@ -4,7 +4,7 @@ import co.touchlab.kermit.Logger
 import com.google.gson.Gson
 import com.google.gson.JsonParseException
 import com.javdc.tussapp.common.util.tryOrNull
-import com.javdc.tussapp.data.remote.model.GenericErrorDto
+import com.javdc.tussapp.data.remote.model.GenericErrorDTO
 import com.javdc.tussapp.domain.util.AsyncError
 import com.javdc.tussapp.domain.util.AsyncResult
 import kotlinx.coroutines.flow.Flow
@@ -22,11 +22,9 @@ object RepositoryErrorManager {
             emit(AsyncResult.Loading())
             try {
                 emit(AsyncResult.Success(block()))
-
             } catch (e: CancellationException) {
                 // CancellationException should never be intercepted, throw it as-is
                 throw e
-
             } catch (e: Exception) {
                 emit(AsyncResult.Error(e.toAsyncError()))
             }
@@ -48,7 +46,6 @@ object RepositoryErrorManager {
 
     private fun ResponseBody.getErrorMessage(): String? =
         tryOrNull(logException = false) {
-            Gson().fromJson(charStream(), GenericErrorDto::class.java).message
+            Gson().fromJson(charStream(), GenericErrorDTO::class.java).message
         }
-
 }
