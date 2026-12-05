@@ -102,7 +102,7 @@ jobs:
         id: formatting
         run: |
           set -o pipefail
-          ./gradlew spotlessCheck --console=plain --stacktrace 2>&1 | tee "${RUNNER_TEMP}/spotless-check.log"
+          ./gradlew spotlessCheck --continue --console=plain --stacktrace 2>&1 | tee "${RUNNER_TEMP}/spotless-check.log"
 
       - name: Upload Spotless log
         if: ${{ !cancelled() }}
@@ -114,7 +114,7 @@ jobs:
           retention-days: 7
           overwrite: true
 
-      - name: Comment Spotless issues on PR
+      - name: Replace Spotless comment on PR
         if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.formatting.outcome == 'failure' && !github.event.pull_request.head.repo.fork && github.actor != 'dependabot[bot]' }}
         continue-on-error: true
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
@@ -124,10 +124,26 @@ jobs:
             const logPath = `${process.env.RUNNER_TEMP}/spotless-check.log`;
             const output = fs.existsSync(logPath) ? fs.readFileSync(logPath, 'utf8') : '';
             const marker = 'The following files had format violations:';
-            const markerIndex = output.indexOf(marker);
 
-            let issues = markerIndex >= 0 ? output.slice(markerIndex) : output;
-            issues = issues.split(/\n\* Try:/)[0].split(/\nBUILD FAILED/)[0].trim();
+            let issues;
+            if (output.includes(marker)) {
+              const blocks = [];
+              let index = output.indexOf(marker);
+              while (index !== -1) {
+                const start = index + marker.length;
+                const endCandidates = [
+                  output.indexOf('\n* Try:', start),
+                  output.indexOf('\nBUILD FAILED', start),
+                ].filter((candidate) => candidate !== -1);
+                const end = endCandidates.length > 0 ? Math.min(...endCandidates) : output.length;
+
+                blocks.push(output.slice(start, end).trim());
+                index = output.indexOf(marker, end);
+              }
+              issues = `${marker}\n${blocks.join('\n\n')}`.trim();
+            } else {
+              issues = output.trim();
+            }
 
             const maxChars = 60000;
             if (issues.length > maxChars) {
@@ -169,28 +185,32 @@ jobs:
               issue_number: prNumber,
               per_page: 100,
             });
-            const previous = comments.find((comment) =>
+            const previous = comments.filter((comment) =>
               comment.body?.includes('<!-- spotless-formatting-issues -->') &&
               comment.user?.type === 'Bot'
             );
 
-            if (previous) {
-              await github.rest.issues.updateComment({
-                owner,
-                repo,
-                comment_id: previous.id,
-                body,
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner,
-                repo,
-                issue_number: prNumber,
-                body,
-              });
+            // Delete the old comment(s) so the new one lands below the latest commits.
+            for (const comment of previous) {
+              try {
+                await github.rest.issues.deleteComment({
+                  owner,
+                  repo,
+                  comment_id: comment.id,
+                });
+              } catch (error) {
+                core.warning(`Could not delete Spotless comment ${comment.id}: ${error.message}`);
+              }
             }
 
-      - name: Remove stale Spotless comment
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: prNumber,
+              body,
+            });
+
+      - name: Remove stale Spotless comments
         if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.formatting.outcome == 'success' && !github.event.pull_request.head.repo.fork && github.actor != 'dependabot[bot]' }}
         continue-on-error: true
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
@@ -208,15 +228,19 @@ jobs:
               issue_number: prNumber,
               per_page: 100,
             });
-            const stale = comments.find((comment) =>
+            const stale = comments.filter((comment) =>
               comment.body?.includes('<!-- spotless-formatting-issues -->') &&
               comment.user?.type === 'Bot'
             );
 
-            if (stale) {
-              await github.rest.issues.deleteComment({
-                owner,
-                repo,
-                comment_id: stale.id,
-              });
+            for (const comment of stale) {
+              try {
+                await github.rest.issues.deleteComment({
+                  owner,
+                  repo,
+                  comment_id: comment.id,
+                });
+              } catch (error) {
+                core.warning(`Could not delete Spotless comment ${comment.id}: ${error.message}`);
+              }
             }
