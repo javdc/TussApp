@@ -8,6 +8,7 @@ navigation = "2.9.8"
 room = "2.8.5"
 
 # AndroidX
+activityKtx = "1.13.0"
 appcompat = "1.8.0"
 browser = "1.10.0"
 constraintlayout = "2.2.2"
@@ -50,6 +51,7 @@ room = { id = "androidx.room", version.ref = "room" }
 
 [libraries]
 # AndroidX
+activity-ktx = { module = "androidx.activity:activity-ktx", version.ref = "activityKtx" }
 appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 browser = { module = "androidx.browser:browser", version.ref = "browser" }
 constraintlayout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "constraintlayout" }

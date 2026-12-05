@@ -9,14 +9,22 @@
     android:transitionName="@string/stop_estimates_transition_name"
     tools:context=".ui.estimates.StopEstimatesFragment">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/stopEstimatesToolbar"
-        style="@style/Theme.TussApp.Toolbar.WithNavigationIcon"
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/stopEstimatesAppBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:title="@string/stop_estimates"
-        app:menu="@menu/stop_estimates_menu"
-        tools:title="Stop 123" />
+        android:background="?attr/colorSurfaceContainer">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/stopEstimatesToolbar"
+            style="@style/Theme.TussApp.Toolbar.WithNavigationIcon"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:title="@string/stop_estimates"
+            app:menu="@menu/stop_estimates_menu"
+            tools:title="Stop 123" />
+
+    </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/stopEstimatesSwipeRefreshLayout"

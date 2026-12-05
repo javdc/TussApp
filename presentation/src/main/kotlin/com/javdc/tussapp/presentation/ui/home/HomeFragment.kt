@@ -13,6 +13,7 @@ import com.javdc.tussapp.domain.util.AsyncResult
 import com.javdc.tussapp.presentation.R
 import com.javdc.tussapp.presentation.databinding.FragmentHomeBinding
 import com.javdc.tussapp.presentation.ui.common.BaseFragment
+import com.javdc.tussapp.presentation.util.applySafeInsets
 import com.javdc.tussapp.presentation.util.safeNavigate
 import com.javdc.tussapp.presentation.util.setUpExitAndReenterTransitionsForContainerTransform
 import com.javdc.tussapp.presentation.util.setUpPostponedEnterTransition
@@ -29,6 +30,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupEdgeToEdge()
         setUpPostponedEnterTransition(view)
         setUpToolbar()
         setUpSearch()
@@ -43,6 +45,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     override fun onResume() {
         super.onResume()
         viewModel.refreshNoticesIfNeeded()
+    }
+
+    private fun setupEdgeToEdge() {
+        binding?.apply {
+            homeAppBarLayout.applySafeInsets(ignoreBottom = true)
+            homeNestedScrollView.applySafeInsets(ignoreTop = true, ignoreBottom = true)
+        }
     }
 
     private fun setUpToolbar() {

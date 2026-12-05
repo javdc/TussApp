@@ -7,17 +7,23 @@
     android:orientation="vertical"
     tools:context=".ui.cards.CardsFragment">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/cardsToolbar"
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/cardsAppBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:title="@string/cards"
-        app:menu="@menu/cards_menu"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:background="?attr/colorSurfaceContainer">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/cardsToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:title="@string/cards"
+            app:menu="@menu/cards_menu" />
+
+    </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cardsContentLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 

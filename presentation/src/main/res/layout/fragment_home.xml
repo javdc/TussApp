@@ -12,14 +12,22 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <com.google.android.material.search.SearchBar
-            android:id="@+id/homeStopsSearchBar"
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/homeAppBarLayout"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/home_action_search_stops"
-            app:menu="@menu/home_menu" />
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.search.SearchBar
+                android:id="@+id/homeStopsSearchBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/home_action_search_stops"
+                app:menu="@menu/home_menu" />
+
+        </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.core.widget.NestedScrollView
+            android:id="@+id/homeNestedScrollView"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 

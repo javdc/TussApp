@@ -9,13 +9,21 @@
     android:transitionName="@string/line_directions_transition_name"
     tools:context=".ui.stops.LineDirectionsFragment">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/lineDirectionsToolbar"
-        style="@style/Theme.TussApp.Toolbar.WithNavigationIcon"
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/lineDirectionsAppBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:title="@string/stops"
-        tools:title="Line 01" />
+        android:background="?attr/colorSurfaceContainer">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/lineDirectionsToolbar"
+            style="@style/Theme.TussApp.Toolbar.WithNavigationIcon"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:title="@string/stops"
+            tools:title="Line 01" />
+
+    </com.google.android.material.appbar.AppBarLayout>
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/lineDirectionsDestinationsTabLayout"

@@ -8,6 +8,7 @@ import com.javdc.tussapp.common.util.tryOrNull
 import com.javdc.tussapp.presentation.R
 import com.javdc.tussapp.presentation.databinding.FragmentAboutBinding
 import com.javdc.tussapp.presentation.ui.common.BaseFragment
+import com.javdc.tussapp.presentation.util.applySafeInsets
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -15,8 +16,16 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(FragmentAboutBinding::i
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupEdgeToEdge()
         setUpToolbar()
         setUpAppVersionText()
+    }
+
+    private fun setupEdgeToEdge() {
+        binding?.apply {
+            aboutAppBarLayout.applySafeInsets(ignoreBottom = true)
+            aboutScrollView.applySafeInsets(ignoreTop = true)
+        }
     }
 
     private fun setUpToolbar() {

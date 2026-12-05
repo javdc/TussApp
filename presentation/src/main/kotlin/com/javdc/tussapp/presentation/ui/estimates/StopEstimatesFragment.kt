@@ -11,6 +11,7 @@ import com.javdc.tussapp.domain.util.AsyncResult
 import com.javdc.tussapp.presentation.R
 import com.javdc.tussapp.presentation.databinding.FragmentStopEstimatesBinding
 import com.javdc.tussapp.presentation.ui.common.BaseFragment
+import com.javdc.tussapp.presentation.util.applySafeInsets
 import com.javdc.tussapp.presentation.util.openPositionInMap
 import com.javdc.tussapp.presentation.util.setUpSharedElementEnterTransitionForContainerTransform
 import com.javdc.tussapp.presentation.util.showSimpleDialog
@@ -35,6 +36,7 @@ class StopEstimatesFragment : BaseFragment<FragmentStopEstimatesBinding>(Fragmen
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupEdgeToEdge()
         setUpToolbar()
         setUpTimeEstimatesRecyclerView()
         setUpSwipeToRefresh()
@@ -56,6 +58,13 @@ class StopEstimatesFragment : BaseFragment<FragmentStopEstimatesBinding>(Fragmen
         super.onPause()
         updateStopEstimatesTimer?.cancel()
         updateStopEstimatesTimer = null
+    }
+
+    private fun setupEdgeToEdge() {
+        binding?.apply {
+            stopEstimatesAppBarLayout.applySafeInsets(ignoreBottom = true)
+            stopEstimatesSwipeRefreshLayout.applySafeInsets(ignoreTop = true, ignoreBottom = true)
+        }
     }
 
     private fun setUpToolbar() {
