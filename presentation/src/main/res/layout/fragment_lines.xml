@@ -8,14 +8,22 @@
     android:transitionGroup="true"
     tools:context=".ui.lines.LinesFragment">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/linesToolbar"
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/linesAppBarLayout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:title="@string/lines"
+        android:background="?attr/colorSurfaceContainer"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/linesToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:title="@string/lines" />
+
+    </com.google.android.material.appbar.AppBarLayout>
 
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/linesChipGroup"
@@ -24,7 +32,7 @@
         android:paddingHorizontal="12dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/linesToolbar">
+        app:layout_constraintTop_toBottomOf="@id/linesAppBarLayout">
 
         <com.google.android.material.chip.Chip
             android:id="@+id/linesDateChip"

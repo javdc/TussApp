@@ -9,6 +9,7 @@ import com.javdc.tussapp.domain.util.AsyncResult
 import com.javdc.tussapp.presentation.R
 import com.javdc.tussapp.presentation.databinding.FragmentCardsBinding
 import com.javdc.tussapp.presentation.ui.common.BaseFragment
+import com.javdc.tussapp.presentation.util.applySafeInsets
 import com.javdc.tussapp.presentation.util.openInCustomTab
 import com.javdc.tussapp.presentation.util.safeNavigate
 import com.javdc.tussapp.presentation.util.showSimpleDialog
@@ -24,12 +25,20 @@ class CardsFragment : BaseFragment<FragmentCardsBinding>(FragmentCardsBinding::i
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupEdgeToEdge()
         setUpToolbar()
         setUpCardsRecyclerView()
         setUpAddCardFloatingActionButton()
         observeCards()
         observeCardsSyncStatus()
         observeSuccessfullyAddedCardNumber()
+    }
+
+    private fun setupEdgeToEdge() {
+        binding?.apply {
+            cardsAppBarLayout.applySafeInsets(ignoreBottom = true)
+            cardsContentLayout.applySafeInsets(ignoreTop = true, ignoreBottom = true)
+        }
     }
 
     private fun setUpToolbar() {

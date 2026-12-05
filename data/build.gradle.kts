@@ -1,12 +1,11 @@
 import com.javdc.tussapp.AppConfig
-import com.javdc.tussapp.dependencies.Versions
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("com.android.library")
-    id("org.jetbrains.kotlin.android")
-    id("com.google.devtools.ksp")
-    id("com.google.dagger.hilt.android")
-    id("androidx.room")
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt.android)
+    alias(libs.plugins.room)
 }
 
 android {
@@ -20,24 +19,10 @@ android {
         consumerProguardFiles("consumer-rules.pro")
     }
 
-    buildTypes {
-        release {
-            isMinifyEnabled = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-        }
-    }
-
     compileOptions {
         sourceCompatibility = AppConfig.javaSourceCompatibility
         targetCompatibility = AppConfig.javaTargetCompatibility
         isCoreLibraryDesugaringEnabled = true
-    }
-
-    kotlinOptions {
-        jvmTarget = AppConfig.kotlinJvmTarget
     }
 
     buildFeatures {
@@ -49,26 +34,32 @@ android {
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.fromTarget(AppConfig.kotlinJvmTarget))
+    }
+}
+
 dependencies {
     implementation(project(":common"))
     implementation(project(":domain"))
 
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:${Versions.coroutinesVersion}")
-    implementation("com.google.dagger:hilt-android:${Versions.hiltVersion}")
-    ksp("com.google.dagger:hilt-compiler:${Versions.hiltVersion}")
-    implementation("com.squareup.retrofit2:retrofit:${Versions.retrofitVersion}")
-    implementation("com.squareup.retrofit2:converter-gson:${Versions.retrofitVersion}")
-    implementation("com.squareup.okhttp3:okhttp:${Versions.okHttpVersion}")
-    implementation("com.squareup.okhttp3:logging-interceptor:${Versions.okHttpVersion}")
-    implementation("com.google.code.gson:gson:${Versions.gsonVersion}")
-    implementation("androidx.room:room-runtime:${Versions.roomVersion}")
-    ksp("androidx.room:room-compiler:${Versions.roomVersion}")
-    implementation("androidx.room:room-ktx:${Versions.roomVersion}")
-    implementation("co.touchlab:kermit:${Versions.kermitVersion}")
+    implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.logging.interceptor)
+    implementation(libs.gson)
+    implementation(libs.room.runtime)
+    ksp(libs.room.compiler)
+    implementation(libs.room.ktx)
+    implementation(libs.kermit)
 
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:${Versions.desugarJdkLibsVersion}")
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
 
-    testImplementation("junit:junit:${Versions.jUnitVersion}")
-    androidTestImplementation("androidx.test.ext:junit:${Versions.androidXTestJunitVersion}")
-    androidTestImplementation("androidx.test.espresso:espresso-core:${Versions.androidXTestEspressoVersion}")
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.espresso.core)
 }

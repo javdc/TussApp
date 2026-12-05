@@ -8,14 +8,23 @@
     android:orientation="vertical"
     tools:context=".ui.about.AboutFragment">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/aboutToolbar"
-        style="@style/Theme.TussApp.Toolbar.WithNavigationIcon"
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/aboutAppBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:title="@string/about" />
+        android:background="?attr/colorSurfaceContainer">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/aboutToolbar"
+            style="@style/Theme.TussApp.Toolbar.WithNavigationIcon"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:title="@string/about" />
+
+    </com.google.android.material.appbar.AppBarLayout>
 
     <ScrollView
+        android:id="@+id/aboutScrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true">

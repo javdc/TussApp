@@ -13,6 +13,7 @@ import com.javdc.tussapp.common.util.tryOrNull
 import com.javdc.tussapp.presentation.R
 import com.javdc.tussapp.presentation.databinding.FragmentLineDirectionsBinding
 import com.javdc.tussapp.presentation.ui.common.BaseFragment
+import com.javdc.tussapp.presentation.util.applySafeInsets
 import com.javdc.tussapp.presentation.util.safeNavigate
 import com.javdc.tussapp.presentation.util.setUpExitAndReenterTransitionsForContainerTransform
 import com.javdc.tussapp.presentation.util.setUpPostponedEnterTransition
@@ -32,9 +33,18 @@ class LineDirectionsFragment : BaseFragment<FragmentLineDirectionsBinding>(Fragm
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupEdgeToEdge()
         setUpPostponedEnterTransition(view)
         setUpToolbar()
         setUpDestinationsViewPager()
+    }
+
+    private fun setupEdgeToEdge() {
+        binding?.apply {
+            lineDirectionsAppBarLayout.applySafeInsets(ignoreBottom = true)
+            lineDirectionsDestinationsTabLayout.applySafeInsets(ignoreTop = true, ignoreBottom = true)
+            lineDirectionsDestinationsViewPager2.applySafeInsets(ignoreTop = true, ignoreBottom = true)
+        }
     }
 
     private fun setUpToolbar() {

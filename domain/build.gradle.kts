@@ -1,10 +1,10 @@
 import com.javdc.tussapp.AppConfig
-import com.javdc.tussapp.dependencies.Versions
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("java-library")
-    id("org.jetbrains.kotlin.jvm")
-    id("com.google.devtools.ksp")
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.ksp)
 }
 
 java {
@@ -12,19 +12,21 @@ java {
     targetCompatibility = AppConfig.javaTargetCompatibility
 }
 
-tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-    kotlinOptions.jvmTarget = AppConfig.kotlinJvmTarget
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.fromTarget(AppConfig.kotlinJvmTarget))
+    }
 }
 
 dependencies {
     implementation(project(":common"))
 
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:${Versions.coroutinesVersion}")
-    implementation("com.google.dagger:hilt-core:${Versions.hiltVersion}")
-    ksp("com.google.dagger:hilt-compiler:${Versions.hiltVersion}")
-    implementation("co.touchlab:kermit:${Versions.kermitVersion}")
+    implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.hilt.core)
+    ksp(libs.hilt.compiler)
+    implementation(libs.kermit)
 
-    testImplementation("junit:junit:${Versions.jUnitVersion}")
-    testImplementation("io.mockk:mockk:${Versions.mockKVersion}")
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:${Versions.coroutinesVersion}")
+    testImplementation(libs.junit)
+    testImplementation(libs.mockk)
+    testImplementation(libs.kotlinx.coroutines.test)
 }

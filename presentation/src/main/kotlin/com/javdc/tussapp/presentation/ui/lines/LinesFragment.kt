@@ -20,6 +20,7 @@ import com.javdc.tussapp.domain.util.AsyncResult
 import com.javdc.tussapp.presentation.R
 import com.javdc.tussapp.presentation.databinding.FragmentLinesBinding
 import com.javdc.tussapp.presentation.ui.common.BaseFragment
+import com.javdc.tussapp.presentation.util.applySafeInsets
 import com.javdc.tussapp.presentation.util.safeNavigate
 import com.javdc.tussapp.presentation.util.setUpExitAndReenterTransitionsForContainerTransform
 import com.javdc.tussapp.presentation.util.setUpPostponedEnterTransition
@@ -39,11 +40,22 @@ class LinesFragment : BaseFragment<FragmentLinesBinding>(FragmentLinesBinding::i
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupEdgeToEdge()
         setUpPostponedEnterTransition(view)
         setUpLinesRecyclerView()
         setUpDatePicker()
         setUpTimePicker()
         observeLines()
+    }
+
+    private fun setupEdgeToEdge() {
+        binding?.apply {
+            linesAppBarLayout.applySafeInsets(ignoreBottom = true)
+            linesChipGroup.applySafeInsets(ignoreTop = true, ignoreBottom = true)
+            linesRecyclerView.applySafeInsets(ignoreTop = true, ignoreBottom = true)
+            linesErrorView.applySafeInsets(ignoreTop = true, ignoreBottom = true)
+            linesCircularProgressIndicator.applySafeInsets(ignoreTop = true, ignoreBottom = true)
+        }
     }
 
     private fun setUpDatePicker() {

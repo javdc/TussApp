@@ -6,12 +6,12 @@ object AppConfig {
     const val applicationId = "com.javdc.tussapp"
     const val versionCode = 1
     const val versionName = "0.1.0"
-    const val compileSdkVersion = 34
-    const val minSdkVersion = 21
-    const val targetSdkVersion = 34
+    const val compileSdkVersion = 37
+    const val minSdkVersion = 23
+    const val targetSdkVersion = 37
     const val testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-    val javaSourceCompatibility = JavaVersion.VERSION_1_8
-    val javaTargetCompatibility = JavaVersion.VERSION_1_8
-    const val kotlinJvmTarget = "1.8"
+    val javaSourceCompatibility = JavaVersion.VERSION_11
+    val javaTargetCompatibility = JavaVersion.VERSION_11
+    const val kotlinJvmTarget = "11"
 }
