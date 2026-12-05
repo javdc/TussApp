@@ -16,7 +16,6 @@ concurrency:
 
 env:
   JAVA_VERSION: '17'
-  ANDROID_COMPILE_SDK: '37'
 
 jobs:
   build_and_test:
@@ -38,9 +37,6 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
-
-      - name: Install Android SDK platform ${{ env.ANDROID_COMPILE_SDK }}
-        run: sdkmanager "platforms;android-${ANDROID_COMPILE_SDK}"
 
       - name: Check formatting
         run: ./gradlew spotlessCheck
