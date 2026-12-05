@@ -21,15 +21,22 @@ val ktlintOverrides = mapOf(
     "ktlint_standard_value-parameter-comment" to "disabled",
 )
 
-subprojects {
+allprojects {
     apply(plugin = "com.diffplug.spotless")
+    val isRootProject = this == rootProject
     extensions.configure<SpotlessExtension> {
         kotlin {
             target("src/**/*.kt")
+            if (isRootProject) {
+                target("buildSrc/src/**/*.kt")
+            }
             ktlint("1.5.0").editorConfigOverride(ktlintOverrides)
         }
         kotlinGradle {
             target("*.gradle.kts")
+            if (isRootProject) {
+                target("buildSrc/*.gradle.kts")
+            }
             ktlint("1.5.0").editorConfigOverride(ktlintOverrides)
         }
     }
