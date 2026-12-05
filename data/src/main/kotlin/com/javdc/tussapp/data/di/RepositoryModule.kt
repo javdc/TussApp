@@ -33,55 +33,44 @@ object RepositoryModule {
     fun provideCardRepository(
         cardRemoteDataSource: CardRemoteDataSource,
         cardLocalDataSource: CardLocalDataSource,
-    ): CardRepository {
-        return CardRepositoryImpl(
-            cardRemoteDataSource,
-            cardLocalDataSource,
-        )
-    }
+    ): CardRepository = CardRepositoryImpl(
+        cardRemoteDataSource,
+        cardLocalDataSource,
+    )
 
     @Provides
     @Singleton
     fun provideDateRepository(
         dateRemoteDataSource: DateRemoteDataSource,
         dateLocalDataSource: DateLocalDataSource,
-    ): DateRepository {
-        return DateRepositoryImpl(
-            dateRemoteDataSource,
-            dateLocalDataSource,
-        )
-    }
+    ): DateRepository = DateRepositoryImpl(
+        dateRemoteDataSource,
+        dateLocalDataSource,
+    )
 
     @Provides
     @Singleton
     fun provideFavoriteStopRepository(
         favoriteStopLocalDataSource: FavoriteStopLocalDataSource,
-    ): FavoriteStopRepository {
-        return FavoriteStopRepositoryImpl(
-            favoriteStopLocalDataSource,
-        )
-    }
+    ): FavoriteStopRepository = FavoriteStopRepositoryImpl(
+        favoriteStopLocalDataSource,
+    )
 
     @Provides
     @Singleton
     fun provideNoticeRepository(
         noticeRemoteDataSource: NoticeRemoteDataSource,
-    ): NoticeRepository {
-        return NoticeRepositoryImpl(
-            noticeRemoteDataSource,
-        )
-    }
+    ): NoticeRepository = NoticeRepositoryImpl(
+        noticeRemoteDataSource,
+    )
 
     @Provides
     @Singleton
     fun provideStopRepository(
         stopRemoteDataSource: StopRemoteDataSource,
         stopLocalDataSource: StopLocalDataSource,
-    ): StopRepository {
-        return StopRepositoryImpl(
-            stopRemoteDataSource,
-            stopLocalDataSource,
-        )
-    }
-
+    ): StopRepository = StopRepositoryImpl(
+        stopRemoteDataSource,
+        stopLocalDataSource,
+    )
 }

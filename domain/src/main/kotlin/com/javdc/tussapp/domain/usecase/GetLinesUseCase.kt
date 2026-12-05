@@ -11,8 +11,6 @@ interface GetLinesUseCase {
 }
 
 class GetLinesUseCaseImpl(private val repository: StopRepository) : GetLinesUseCase {
-    override suspend operator fun invoke(date: LocalDateTime): Flow<AsyncResult<LinesResponseBo>> {
-        return repository.getLines(date)
-    }
-
+    override suspend operator fun invoke(date: LocalDateTime): Flow<AsyncResult<LinesResponseBo>> =
+        repository.getLines(date)
 }

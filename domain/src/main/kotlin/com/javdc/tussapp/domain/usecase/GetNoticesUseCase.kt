@@ -10,8 +10,6 @@ interface GetNoticesUseCase {
 }
 
 class GetNoticesUseCaseImpl(private val repository: NoticeRepository) : GetNoticesUseCase {
-    override suspend operator fun invoke(): Flow<AsyncResult<List<NoticeBo>>> {
-        return repository.getNotices()
-    }
-
+    override suspend operator fun invoke(): Flow<AsyncResult<List<NoticeBo>>> =
+        repository.getNotices()
 }

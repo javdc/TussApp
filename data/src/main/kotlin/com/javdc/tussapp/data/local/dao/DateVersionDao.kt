@@ -30,9 +30,8 @@ interface DateVersionDao {
     }
 
     @Query("SELECT * FROM date_version WHERE date = :date")
-    suspend fun getDateVersion(date: String) : DateVersionDbo?
+    suspend fun getDateVersion(date: String): DateVersionDbo?
 
     @Query("SELECT version FROM date_version WHERE date = :date")
-    suspend fun getVersion(date: String) : Int?
-
+    suspend fun getVersion(date: String): Int?
 }

@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.Flow
 
 class FavoriteStopRepositoryImpl(
     private val favoriteStopLocalDataSource: FavoriteStopLocalDataSource,
-): FavoriteStopRepository {
+) : FavoriteStopRepository {
 
     override suspend fun getFavoriteStops(): Flow<List<FavoriteStopBo>> =
         favoriteStopLocalDataSource.getFavoriteStops()
@@ -20,5 +20,4 @@ class FavoriteStopRepositoryImpl(
 
     override suspend fun removeStopFromFavorites(code: Int) =
         favoriteStopLocalDataSource.removeStopFromFavorites(code)
-
 }

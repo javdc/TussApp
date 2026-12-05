@@ -17,7 +17,7 @@ interface StopRemoteDataSource {
 }
 
 class StopRemoteDataSourceImpl(
-    private val stopService: StopService
+    private val stopService: StopService,
 ) : StopRemoteDataSource {
 
     override suspend fun getStopEstimates(stopCode: Int): StopEstimatesResponseBo =
@@ -39,5 +39,4 @@ class StopRemoteDataSourceImpl(
         stopService
             .getLineStops(lineId, direction, date.format(serverDateTimeFormatter))
             .map { it.toBo() }
-
 }

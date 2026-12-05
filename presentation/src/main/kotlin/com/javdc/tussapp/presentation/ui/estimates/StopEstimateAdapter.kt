@@ -10,11 +10,13 @@ import com.javdc.tussapp.presentation.databinding.RowStopEstimateBinding
 import com.javdc.tussapp.presentation.model.StopEstimateVo
 import com.javdc.tussapp.presentation.util.getFormattedTimeLeftString
 
-class StopEstimateAdapter: ListAdapter<StopEstimateVo, StopEstimateAdapter.ViewHolder>(stopEstimateDiffCallback) {
+class StopEstimateAdapter : ListAdapter<StopEstimateVo, StopEstimateAdapter.ViewHolder>(stopEstimateDiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = RowStopEstimateBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
+            LayoutInflater.from(parent.context),
+            parent,
+            false,
         )
         return ViewHolder(binding)
     }
@@ -35,7 +37,6 @@ class StopEstimateAdapter: ListAdapter<StopEstimateVo, StopEstimateAdapter.ViewH
                 stopEstimateTimeLeftTextView.text = getFormattedTimeLeftString(root.context, item.seconds)
             }
         }
-
     }
 
     private companion object {
@@ -47,5 +48,4 @@ class StopEstimateAdapter: ListAdapter<StopEstimateVo, StopEstimateAdapter.ViewH
                 oldItem == newItem
         }
     }
-
 }

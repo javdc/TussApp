@@ -38,5 +38,4 @@ class DirectionStopsViewModel @Inject constructor(
             }
         }
     }
-
 }

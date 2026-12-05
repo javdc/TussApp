@@ -7,7 +7,6 @@ interface RemoveCardFromLocalUseCase {
 }
 
 class RemoveCardFromLocalUseCaseImpl(private val repository: CardRepository) : RemoveCardFromLocalUseCase {
-    override suspend operator fun invoke(code: Long) {
-        return repository.removeCardFromLocal(code)
-    }
+    override suspend operator fun invoke(code: Long) =
+        repository.removeCardFromLocal(code)
 }

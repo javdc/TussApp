@@ -14,7 +14,9 @@ class StopSuggestionAdapter(private val listener: (Int, View) -> Unit) : ListAda
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = RowStopSuggestionBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
+            LayoutInflater.from(parent.context),
+            parent,
+            false,
         )
         return ViewHolder(binding)
     }
@@ -37,7 +39,6 @@ class StopSuggestionAdapter(private val listener: (Int, View) -> Unit) : ListAda
                 stopSuggestionLinesTextView.text = binding.root.context.getString(R.string.line_format, item.lines.map { it.label }.joinToString())
             }
         }
-
     }
 
     private companion object {

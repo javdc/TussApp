@@ -7,5 +7,4 @@ interface NoticeService {
 
     @GET("/appTussam-ws/ws/avisos/getAll")
     suspend fun getNotices(): NoticesResponseDto
-
 }

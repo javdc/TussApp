@@ -11,5 +11,4 @@ class AddStopToFavoritesUseCaseImpl(private val repository: FavoriteStopReposito
     override suspend operator fun invoke(code: Int) {
         repository.addStopToFavorites(code)
     }
-
 }

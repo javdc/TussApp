@@ -14,7 +14,9 @@ class LineAdapter(private val listener: (View, LineVo) -> Unit) : ListAdapter<Li
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = RowLineBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
+            LayoutInflater.from(parent.context),
+            parent,
+            false,
         )
         return ViewHolder(binding)
     }
@@ -36,7 +38,6 @@ class LineAdapter(private val listener: (View, LineVo) -> Unit) : ListAdapter<Li
                 lineScheduleTextView.text = item.schedule
             }
         }
-
     }
 
     private companion object {

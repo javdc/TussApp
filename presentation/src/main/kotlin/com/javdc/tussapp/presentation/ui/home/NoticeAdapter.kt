@@ -17,25 +17,28 @@ import com.javdc.tussapp.domain.model.NoticeBo
 import com.javdc.tussapp.presentation.databinding.RowNoticeBigImageBinding
 import com.javdc.tussapp.presentation.databinding.RowNoticeBinding
 
-class NoticeAdapter: ListAdapter<NoticeBo, NoticeAdapter.NoticeViewHolder>(noticeDiffCallback) {
+class NoticeAdapter : ListAdapter<NoticeBo, NoticeAdapter.NoticeViewHolder>(noticeDiffCallback) {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NoticeViewHolder {
-        return when (viewType) {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NoticeViewHolder =
+        when (viewType) {
             NOTICE_TYPE_NORMAL -> NormalNoticeViewHolder(
                 RowNoticeBinding.inflate(
-                    LayoutInflater.from(parent.context), parent, false
-                )
+                    LayoutInflater.from(parent.context),
+                    parent,
+                    false,
+                ),
             )
 
             NOTICE_TYPE_BIG_IMAGE -> BigImageNoticeViewHolder(
                 RowNoticeBigImageBinding.inflate(
-                    LayoutInflater.from(parent.context), parent, false
-                )
+                    LayoutInflater.from(parent.context),
+                    parent,
+                    false,
+                ),
             )
 
             else -> throw IllegalArgumentException("Invalid view type")
         }
-    }
 
     override fun onBindViewHolder(holder: NoticeViewHolder, position: Int) {
         val item = getItem(position)
@@ -65,8 +68,8 @@ class NoticeAdapter: ListAdapter<NoticeBo, NoticeAdapter.NoticeViewHolder>(notic
                             .load(imageByteArray)
                             .into(rowNoticeIconImageView)
                     } ?: run {
-                        rowNoticeIconImageView.isVisible = false
-                    }
+                    rowNoticeIconImageView.isVisible = false
+                }
                 item.url?.let { url ->
                     root.setOnClickListener {
                         val intent = Intent(Intent.ACTION_VIEW, url.toUri())

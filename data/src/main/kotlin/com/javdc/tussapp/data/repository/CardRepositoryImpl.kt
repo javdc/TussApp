@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.last
 class CardRepositoryImpl(
     private val cardRemoteDataSource: CardRemoteDataSource,
     private val cardLocalDataSource: CardLocalDataSource,
-): CardRepository {
+) : CardRepository {
 
     override suspend fun getCardStatus(cardNumber: Long): Flow<AsyncResult<CardBo>> =
         RepositoryErrorManager.wrap {
@@ -58,5 +58,4 @@ class CardRepositoryImpl(
             return@coroutineScope results.mapToSingleAsyncResult()
         }
     }
-
 }

@@ -8,5 +8,4 @@ interface CardService {
 
     @GET("/INFOTUS/api/v2/estadoTarjeta/{cardNumber}")
     suspend fun getCardStatus(@Path("cardNumber") cardNumber: Long): CardDto
-
 }

@@ -9,12 +9,11 @@ interface DateRemoteDataSource {
 }
 
 class DateRemoteDataSourceImpl(
-    private val dateService: DateService
+    private val dateService: DateService,
 ) : DateRemoteDataSource {
 
     override suspend fun getDates(): List<DateVersionBo> =
         dateService
             .getDates()
             .toBo()
-
 }

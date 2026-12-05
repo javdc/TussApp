@@ -21,5 +21,4 @@ interface StopService {
 
     @GET("/INFOTUS/api/v2/nodosLinea/{lineId}")
     suspend fun getLineStops(@Path("lineId") lineId: Int, @Query("sentido") direction: Int, @Query("fecha") date: String): List<LineStopDto>
-
 }

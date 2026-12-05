@@ -7,4 +7,4 @@ import kotlinx.parcelize.Parcelize
 data class DestinationVo(
     val direction: Int,
     val destinationName: String?,
-): Parcelable
+) : Parcelable

@@ -177,12 +177,10 @@ class StopEstimatesFragment : BaseFragment<FragmentStopEstimatesBinding>(Fragmen
                             }
                         }
                     }
-
                 } ?: run {
                     menuItem.isVisible = false
                     menuItem.setOnMenuItemClickListener(null)
                 }
             }
     }
-
 }

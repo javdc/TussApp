@@ -18,13 +18,11 @@ class FavoriteStopLocalDataSourceImpl(
     private val favoriteStopDao: FavoriteStopDao,
 ) : FavoriteStopLocalDataSource {
 
-    override suspend fun getFavoriteStops(): Flow<List<FavoriteStopBo>> {
-        return favoriteStopDao.getFavoriteStops().map { list -> list.map { it.toBo() } }
-    }
+    override suspend fun getFavoriteStops(): Flow<List<FavoriteStopBo>> =
+        favoriteStopDao.getFavoriteStops().map { list -> list.map { it.toBo() } }
 
-    override suspend fun isStopFavorite(code: Int): Flow<Boolean> {
-        return favoriteStopDao.isStopFavorite(code)
-    }
+    override suspend fun isStopFavorite(code: Int): Flow<Boolean> =
+        favoriteStopDao.isStopFavorite(code)
 
     override suspend fun addStopToFavorites(code: Int) {
         favoriteStopDao.insertFavoriteStop(FavoriteStopDbo(code))
@@ -33,5 +31,4 @@ class FavoriteStopLocalDataSourceImpl(
     override suspend fun removeStopFromFavorites(code: Int) {
         favoriteStopDao.removeFavoriteStop(code)
     }
-
 }

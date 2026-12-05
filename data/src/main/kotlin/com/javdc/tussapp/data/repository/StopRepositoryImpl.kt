@@ -17,7 +17,7 @@ import java.time.LocalDateTime
 class StopRepositoryImpl(
     private val stopRemoteDataSource: StopRemoteDataSource,
     private val stopLocalDataSource: StopLocalDataSource,
-): StopRepository {
+) : StopRepository {
 
     override suspend fun getStopEstimates(stopCode: Int): Flow<AsyncResult<StopEstimatesResponseBo>> =
         RepositoryErrorManager.wrap {
@@ -42,9 +42,7 @@ class StopRepositoryImpl(
     override suspend fun getStopsWithLinesFromLocal(): Flow<List<StopBo>> =
         stopLocalDataSource.getStopsWithLines()
 
-    override suspend fun getStopsSyncedVersion(): Int? {
-        return stopLocalDataSource.getStopsSyncVersion()
-    }
+    override suspend fun getStopsSyncedVersion(): Int? = stopLocalDataSource.getStopsSyncVersion()
 
     override suspend fun syncStopsInLocal(version: Int): AsyncResult<Unit> {
         val result = getStops(version).last()
@@ -60,5 +58,4 @@ class StopRepositoryImpl(
             AsyncResult.Error((result as? AsyncResult.Error)?.error ?: AsyncError.UnknownError())
         }
     }
-
 }

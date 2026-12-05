@@ -1,10 +1,10 @@
 package com.javdc.tussapp.data.remote.datasource
 
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import com.javdc.tussapp.common.util.tryOrNull
 import com.javdc.tussapp.data.remote.api.AuthService
 import com.javdc.tussapp.data.remote.model.TokenResponseDto
-import androidx.core.content.edit
 
 interface TokenDataSource {
     fun getAccessToken(): String?
@@ -79,5 +79,4 @@ class TokenDataSourceImpl(
         private const val OAUTH_USERNAME = "infotus-usermobile@tussam.es"
         private const val OAUTH_PASSWORD = "Tu\$\$4m.-1nf0tu\$_U\$3rmob1l3"
     }
-
 }

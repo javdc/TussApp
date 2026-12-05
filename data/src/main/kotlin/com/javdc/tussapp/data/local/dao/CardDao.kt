@@ -30,5 +30,4 @@ interface CardDao {
 
     @Query("DELETE FROM card where card_number = :cardNumber")
     suspend fun removeCard(cardNumber: Long)
-
 }

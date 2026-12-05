@@ -5,14 +5,14 @@ import com.javdc.tussapp.common.util.serverDateFormatter
 import com.javdc.tussapp.common.util.serverDateTimeFormatter
 import com.javdc.tussapp.common.util.toLocalDateTime
 import com.javdc.tussapp.common.util.tryOrNull
-import com.javdc.tussapp.data.remote.model.LineDto
 import com.javdc.tussapp.data.remote.model.CardDto
 import com.javdc.tussapp.data.remote.model.DateVersionDto
 import com.javdc.tussapp.data.remote.model.DestinationDto
 import com.javdc.tussapp.data.remote.model.EstimateDto
+import com.javdc.tussapp.data.remote.model.LineDto
 import com.javdc.tussapp.data.remote.model.LineStopDto
-import com.javdc.tussapp.data.remote.model.LinesResponseDto
 import com.javdc.tussapp.data.remote.model.LineWithEstimatesDto
+import com.javdc.tussapp.data.remote.model.LinesResponseDto
 import com.javdc.tussapp.data.remote.model.NoticeDto
 import com.javdc.tussapp.data.remote.model.NoticeLineDto
 import com.javdc.tussapp.data.remote.model.NoticeStopDto
@@ -21,15 +21,15 @@ import com.javdc.tussapp.data.remote.model.PositionDto
 import com.javdc.tussapp.data.remote.model.StopDto
 import com.javdc.tussapp.data.remote.model.StopEstimatesResponseDto
 import com.javdc.tussapp.data.remote.model.StopLineDto
-import com.javdc.tussapp.domain.model.LineBo
 import com.javdc.tussapp.domain.model.CardBo
 import com.javdc.tussapp.domain.model.CardTypeBo
 import com.javdc.tussapp.domain.model.DateVersionBo
 import com.javdc.tussapp.domain.model.DestinationBo
 import com.javdc.tussapp.domain.model.EstimateBo
+import com.javdc.tussapp.domain.model.LineBo
 import com.javdc.tussapp.domain.model.LineStopBo
-import com.javdc.tussapp.domain.model.LinesResponseBo
 import com.javdc.tussapp.domain.model.LineWithEstimatesBo
+import com.javdc.tussapp.domain.model.LinesResponseBo
 import com.javdc.tussapp.domain.model.NoticeBo
 import com.javdc.tussapp.domain.model.NoticeLineBo
 import com.javdc.tussapp.domain.model.NoticeStopBo
@@ -77,7 +77,7 @@ fun StopEstimatesResponseDto.toBo() = StopEstimatesResponseBo(
 )
 
 fun PositionDto.toBo() = safeLet(lat, long) { lat, long ->
-    Pair(lat/1000000.toDouble(), long/1000000.toDouble())
+    Pair(lat / 1000000.toDouble(), long / 1000000.toDouble())
 }
 
 fun LineWithEstimatesDto.toBo() = LineWithEstimatesBo(
@@ -92,7 +92,7 @@ fun EstimateDto.toBo() = EstimateBo(
     destination = destination?.text?.removeSuffix(" - ÚLTIMO BUS")?.removeSuffix(".")?.trim(),
     distance = distance,
     seconds = seconds,
-    isLast = attributes.contains("ultimo_bus")
+    isLast = attributes.contains("ultimo_bus"),
 )
 
 fun CardDto.toBo(cardNumber: Long?) = CardBo(
@@ -116,7 +116,7 @@ fun CardDto.toBo(cardNumber: Long?) = CardBo(
 fun StopDto.toBo() = StopBo(
     code = code,
     description = description?.text,
-    lines = lines?.map { it.toBo() }.orEmpty()
+    lines = lines?.map { it.toBo() }.orEmpty(),
 )
 
 fun StopLineDto.toBo() = StopLineBo(

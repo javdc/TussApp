@@ -25,5 +25,4 @@ interface AuthService {
         @Field("client_secret") clientSecret: String,
         @Field("refresh_token") refreshToken: String,
     ): TokenResponseDto
-
 }

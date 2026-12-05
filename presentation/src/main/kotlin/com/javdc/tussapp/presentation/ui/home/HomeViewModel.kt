@@ -114,5 +114,4 @@ class HomeViewModel @Inject constructor(
     private companion object {
         private const val NOTICES_UPDATE_TIME_MILLIS = 300000 // 5 minutes
     }
-
 }

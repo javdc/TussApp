@@ -22,7 +22,7 @@ class CardsViewModel @Inject constructor(
     private val getCardsFromLocalUseCase: GetCardsFromLocalUseCase,
     private val syncCardsUseCase: SyncCardsUseCase,
     private val getCardAndSaveInLocalUseCase: GetCardAndSaveInLocalUseCase,
-    private val removeCardFromLocalUseCase: RemoveCardFromLocalUseCase
+    private val removeCardFromLocalUseCase: RemoveCardFromLocalUseCase,
 ) : ViewModel() {
 
     private val _cardsLiveData = MutableLiveData<List<CardVo>>()
@@ -76,5 +76,4 @@ class CardsViewModel @Inject constructor(
             removeCardFromLocalUseCase(cardNumber)
         }
     }
-
 }

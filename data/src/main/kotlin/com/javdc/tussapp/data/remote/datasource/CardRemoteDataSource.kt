@@ -9,12 +9,11 @@ interface CardRemoteDataSource {
 }
 
 class CardRemoteDataSourceImpl(
-    private val cardService: CardService
+    private val cardService: CardService,
 ) : CardRemoteDataSource {
 
     override suspend fun getCardStatus(cardNumber: Long): CardBo =
         cardService
             .getCardStatus(cardNumber)
             .toBo(cardNumber)
-
 }

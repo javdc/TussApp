@@ -9,8 +9,6 @@ interface GetFavoriteStopsUseCase {
 }
 
 class GetFavoriteStopsUseCaseImpl(private val repository: FavoriteStopRepository) : GetFavoriteStopsUseCase {
-    override suspend operator fun invoke(): Flow<List<FavoriteStopBo>> {
-        return repository.getFavoriteStops()
-    }
-
+    override suspend operator fun invoke(): Flow<List<FavoriteStopBo>> =
+        repository.getFavoriteStops()
 }

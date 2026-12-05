@@ -11,5 +11,5 @@ data class LineVo(
     @ColorInt val color: Int,
     val description: String?,
     val schedule: String?,
-    val destinations: List<DestinationVo>
+    val destinations: List<DestinationVo>,
 ) : Parcelable

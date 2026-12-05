@@ -170,8 +170,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         setUpExitAndReenterTransitionsForContainerTransform()
         findNavController().safeNavigate(
             HomeFragmentDirections.actionHomeFragmentToTimeEstimatesFragment(stopCode),
-            FragmentNavigatorExtras(viewForAnimation to getString(R.string.stop_estimates_transition_name))
+            FragmentNavigatorExtras(viewForAnimation to getString(R.string.stop_estimates_transition_name)),
         )
     }
-
 }

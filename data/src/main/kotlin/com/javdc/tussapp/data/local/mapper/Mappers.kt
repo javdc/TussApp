@@ -22,7 +22,7 @@ fun FavoriteStopDbo.toBo() = FavoriteStopBo(
 fun StopWithLinesDbo.toBo() = StopBo(
     code = stop.code,
     description = stop.description,
-    lines = lines.map { it.toBo() }
+    lines = lines.map { it.toBo() },
 )
 
 fun LineDbo.toBo() = StopLineBo(

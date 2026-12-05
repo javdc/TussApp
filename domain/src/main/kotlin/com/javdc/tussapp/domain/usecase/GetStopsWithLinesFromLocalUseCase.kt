@@ -9,8 +9,6 @@ interface GetStopsWithLinesFromLocalUseCase {
 }
 
 class GetStopsWithLinesFromLocalUseCaseImpl(private val repository: StopRepository) : GetStopsWithLinesFromLocalUseCase {
-    override suspend operator fun invoke(): Flow<List<StopBo>> {
-        return repository.getStopsWithLinesFromLocal()
-    }
-
+    override suspend operator fun invoke(): Flow<List<StopBo>> =
+        repository.getStopsWithLinesFromLocal()
 }

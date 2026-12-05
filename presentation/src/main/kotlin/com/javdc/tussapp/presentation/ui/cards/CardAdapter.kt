@@ -10,11 +10,14 @@ import com.javdc.tussapp.presentation.databinding.RowCardBinding
 import com.javdc.tussapp.presentation.model.CardVo
 import com.javdc.tussapp.presentation.util.formatCardNumberToString
 
-class CardAdapter(private val onClickEdit: (CardVo) -> Unit, private val onClickDelete: (CardVo) -> Unit) : ListAdapter<CardVo, CardAdapter.ViewHolder>(cardDiffCallback) {
+class CardAdapter(private val onClickEdit: (CardVo) -> Unit, private val onClickDelete: (CardVo) -> Unit) :
+    ListAdapter<CardVo, CardAdapter.ViewHolder>(cardDiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = RowCardBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
+            LayoutInflater.from(parent.context),
+            parent,
+            false,
         )
         return ViewHolder(binding)
     }
@@ -37,7 +40,8 @@ class CardAdapter(private val onClickEdit: (CardVo) -> Unit, private val onClick
                 cardNumberTextView.text = item.cardNumber.formatCardNumberToString()
                 cardCustomNameTextView.text = item.customName
                 cardTitleTextView.text = item.passName
-                cardBalanceTextView.text = item.eurosBalance?: item.tripsBalance?.let { root.context.resources.getQuantityString(R.plurals.card_trips_format, it, it) }
+                cardBalanceTextView.text = item.eurosBalance
+                    ?: item.tripsBalance?.let { root.context.resources.getQuantityString(R.plurals.card_trips_format, it, it) }
             }
         }
 
@@ -60,7 +64,6 @@ class CardAdapter(private val onClickEdit: (CardVo) -> Unit, private val onClick
                 cardTitleTextView.setTextColor(item.primaryColorInt)
             }
         }
-
     }
 
     private companion object {

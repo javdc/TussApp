@@ -3,14 +3,14 @@ package com.javdc.tussapp.presentation.mapper
 import android.graphics.Color
 import androidx.core.graphics.toColorInt
 import com.javdc.tussapp.common.util.tryOrNull
-import com.javdc.tussapp.domain.model.LineBo
 import com.javdc.tussapp.domain.model.CardBo
 import com.javdc.tussapp.domain.model.DestinationBo
+import com.javdc.tussapp.domain.model.LineBo
 import com.javdc.tussapp.domain.model.LinesResponseBo
 import com.javdc.tussapp.domain.model.StopEstimatesResponseBo
-import com.javdc.tussapp.presentation.model.LineVo
 import com.javdc.tussapp.presentation.model.CardVo
 import com.javdc.tussapp.presentation.model.DestinationVo
+import com.javdc.tussapp.presentation.model.LineVo
 import com.javdc.tussapp.presentation.model.LinesInfoVo
 import com.javdc.tussapp.presentation.model.StopEstimateVo
 import com.javdc.tussapp.presentation.model.StopEstimatesInfoVo
@@ -18,7 +18,7 @@ import com.javdc.tussapp.presentation.util.toFormattedEurosString
 
 fun LinesResponseBo.toVo() = LinesInfoVo(
     date = date,
-    availableLines = availableLines.map { it.toVo() }
+    availableLines = availableLines.map { it.toVo() },
 )
 
 fun LineBo.toVo() = LineVo(

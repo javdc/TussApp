@@ -6,10 +6,7 @@ interface RemoveStopFromFavoritesUseCase {
     suspend operator fun invoke(code: Int)
 }
 
-class RemoveStopFromFavoritesUseCaseImpl(private val repository: FavoriteStopRepository) :
-    RemoveStopFromFavoritesUseCase {
-    override suspend operator fun invoke(code: Int) {
-        return repository.removeStopFromFavorites(code)
-    }
-
+class RemoveStopFromFavoritesUseCaseImpl(private val repository: FavoriteStopRepository) : RemoveStopFromFavoritesUseCase {
+    override suspend operator fun invoke(code: Int) =
+        repository.removeStopFromFavorites(code)
 }

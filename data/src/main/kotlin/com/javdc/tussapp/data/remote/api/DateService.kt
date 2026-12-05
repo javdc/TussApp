@@ -7,5 +7,4 @@ interface DateService {
 
     @GET("/INFOTUS/api/v2/fechas")
     suspend fun getDates(): List<DateVersionDto>
-
 }

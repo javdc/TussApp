@@ -14,7 +14,7 @@ import java.time.LocalDate
 class DateRepositoryImpl(
     private val dateRemoteDataSource: DateRemoteDataSource,
     private val dateLocalDataSource: DateLocalDataSource,
-): DateRepository {
+) : DateRepository {
 
     override suspend fun getDateVersions(): Flow<AsyncResult<List<DateVersionBo>>> =
         RepositoryErrorManager.wrap {
@@ -34,8 +34,6 @@ class DateRepositoryImpl(
         }
     }
 
-    override suspend fun getVersion(date: LocalDate): Int? {
-        return dateLocalDataSource.getVersion(date)
-    }
-
+    override suspend fun getVersion(date: LocalDate): Int? =
+        dateLocalDataSource.getVersion(date)
 }

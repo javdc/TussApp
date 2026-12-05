@@ -10,8 +10,6 @@ interface GetCardStatusUseCase {
 }
 
 class GetCardStatusUseCaseImpl(private val repository: CardRepository) : GetCardStatusUseCase {
-    override suspend operator fun invoke(cardNumber: Long): Flow<AsyncResult<CardBo>> {
-        return repository.getCardStatus(cardNumber)
-    }
-
+    override suspend operator fun invoke(cardNumber: Long): Flow<AsyncResult<CardBo>> =
+        repository.getCardStatus(cardNumber)
 }

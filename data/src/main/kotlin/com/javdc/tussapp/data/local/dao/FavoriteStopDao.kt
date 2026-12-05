@@ -23,6 +23,5 @@ interface FavoriteStopDao {
     suspend fun removeFavoriteStop(code: Int)
 
     @Query("SELECT EXISTS(SELECT * FROM favorite_stop WHERE stop_code = :code)")
-     fun isStopFavorite(code: Int) : Flow<Boolean>
-
+    fun isStopFavorite(code: Int): Flow<Boolean>
 }

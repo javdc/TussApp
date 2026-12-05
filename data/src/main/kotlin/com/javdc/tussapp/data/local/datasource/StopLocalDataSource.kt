@@ -1,6 +1,7 @@
 package com.javdc.tussapp.data.local.datasource
 
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import com.javdc.tussapp.data.local.dao.StopDao
 import com.javdc.tussapp.data.local.mapper.toBo
 import com.javdc.tussapp.data.local.mapper.toDbo
@@ -8,7 +9,6 @@ import com.javdc.tussapp.data.local.model.StopLineCrossReferenceDbo
 import com.javdc.tussapp.domain.model.StopBo
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import androidx.core.content.edit
 
 interface StopLocalDataSource {
     suspend fun getStopsWithLines(): Flow<List<StopBo>>
@@ -48,5 +48,4 @@ class StopLocalDataSourceImpl(
     private companion object {
         private const val KEY_SYNCED_VERSION = "synced_version"
     }
-
 }

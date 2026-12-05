@@ -61,7 +61,7 @@ class LineDirectionsFragment : BaseFragment<FragmentLineDirectionsBinding>(Fragm
                     lineId = args.availableLine.id,
                     directions = args.availableLine.destinations.map { it.direction },
                     date = args.selectedDateTime?.let { tryOrNull { LocalDateTime.parse(it) } }
-                        ?: LocalDateTime.now(serverZoneId)
+                        ?: LocalDateTime.now(serverZoneId),
                 )
 
             TabLayoutMediator(lineDirectionsDestinationsTabLayout, lineDirectionsDestinationsViewPager2) { tab, position ->
@@ -77,21 +77,19 @@ class LineDirectionsFragment : BaseFragment<FragmentLineDirectionsBinding>(Fragm
         setUpExitAndReenterTransitionsForContainerTransform()
         findNavController().safeNavigate(
             LineDirectionsFragmentDirections.actionLinesFragmentToTimeEstimatesFragment(stopCode),
-            FragmentNavigatorExtras(view to getString(R.string.stop_estimates_transition_name))
+            FragmentNavigatorExtras(view to getString(R.string.stop_estimates_transition_name)),
         )
     }
 
     private inner class DirectionStopsPagerAdapter(
         val lineId: Int,
         val directions: List<Int>,
-        val date: LocalDateTime
+        val date: LocalDateTime,
     ) : FragmentStateAdapter(this) {
 
         override fun getItemCount(): Int = directions.size
 
         override fun createFragment(position: Int): Fragment =
             DirectionStopsFragment.newInstance(lineId, directions[position], date)
-
     }
-
 }

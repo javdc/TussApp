@@ -9,12 +9,11 @@ interface NoticeRemoteDataSource {
 }
 
 class NoticeRemoteDataSourceImpl(
-    private val noticeService: NoticeService
+    private val noticeService: NoticeService,
 ) : NoticeRemoteDataSource {
 
     override suspend fun getNotices(): List<NoticeBo> =
         noticeService
             .getNotices()
             .toBo()
-
 }

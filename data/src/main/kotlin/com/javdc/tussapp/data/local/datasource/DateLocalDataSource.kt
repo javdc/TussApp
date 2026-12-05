@@ -28,12 +28,11 @@ class DateLocalDataSourceImpl(
         dateVersionDao.getDateVersionsFlow().map { list -> list.map { it.toBo() } }
 
     override suspend fun deleteAllAndInsertDateVersions(dateVersions: List<DateVersionBo>) =
-        dateVersionDao.insert(dateVersions.map {it.toDbo() })
+        dateVersionDao.insert(dateVersions.map { it.toDbo() })
 
     override suspend fun getDateVersion(date: LocalDate) =
         dateVersionDao.getDateVersion(date.toString())
 
     override suspend fun getVersion(date: LocalDate) =
         dateVersionDao.getVersion(date.toString())
-
 }

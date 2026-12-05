@@ -78,5 +78,4 @@ object LocalModule {
     @Singleton
     fun provideStopLocalDataSource(stopDao: StopDao, sharedPreferences: SharedPreferences): StopLocalDataSource =
         StopLocalDataSourceImpl(stopDao, sharedPreferences)
-
 }

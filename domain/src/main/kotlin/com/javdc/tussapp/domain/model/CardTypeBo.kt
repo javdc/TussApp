@@ -28,10 +28,10 @@ enum class CardTypeBo(val passCode: Int, val primaryColor: String, val secondary
     FAMILIA_NUMEROSA_ESPECIAL(155, "#00acc8", "#ddeaf6"),
     ANUAL(156, "#f5bc8b", "#8bc2b3"),
     MENSUAL_AEROPUERTO(157, "#ffed5c", "#a2a8b1"),
-    PENSIONISTA(201, "#003769", "#ffffff");
+    PENSIONISTA(201, "#003769", "#ffffff"),
+    ;
 
     companion object {
         fun getByCode(passCode: Int) = entries.find { it.passCode == passCode }
     }
-
 }

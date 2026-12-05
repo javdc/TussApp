@@ -14,7 +14,9 @@ class FavoriteStopAdapter(private val listener: (Int, View) -> Unit) : ListAdapt
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = RowFavoriteStopBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
+            LayoutInflater.from(parent.context),
+            parent,
+            false,
         )
         return ViewHolder(binding)
     }
@@ -33,7 +35,6 @@ class FavoriteStopAdapter(private val listener: (Int, View) -> Unit) : ListAdapt
                 favoriteStopButton.text = item.code.toString()
             }
         }
-
     }
 
     private companion object {

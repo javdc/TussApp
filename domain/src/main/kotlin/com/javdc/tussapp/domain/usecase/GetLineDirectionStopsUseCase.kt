@@ -11,8 +11,6 @@ interface GetLineDirectionStopsUseCase {
 }
 
 class GetLineDirectionStopsUseCaseImpl(private val repository: StopRepository) : GetLineDirectionStopsUseCase {
-    override suspend operator fun invoke(lineId: Int, direction: Int, date: LocalDateTime): Flow<AsyncResult<List<LineStopBo>>> {
-        return repository.getLineDirectionStops(lineId, direction, date)
-    }
-
+    override suspend operator fun invoke(lineId: Int, direction: Int, date: LocalDateTime): Flow<AsyncResult<List<LineStopBo>>> =
+        repository.getLineDirectionStops(lineId, direction, date)
 }

@@ -16,7 +16,9 @@ class LineStopAdapter(private val listener: (Int, View) -> Unit) : ListAdapter<L
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = RowLineStopBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
+            LayoutInflater.from(parent.context),
+            parent,
+            false,
         )
         return ViewHolder(binding)
     }
@@ -41,7 +43,6 @@ class LineStopAdapter(private val listener: (Int, View) -> Unit) : ListAdapter<L
                 }
             }
         }
-
     }
 
     private companion object {

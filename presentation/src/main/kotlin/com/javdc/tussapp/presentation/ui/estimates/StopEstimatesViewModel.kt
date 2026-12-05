@@ -60,5 +60,4 @@ class StopEstimatesViewModel @Inject constructor(
             removeStopFromFavoritesUseCase(code)
         }
     }
-
 }

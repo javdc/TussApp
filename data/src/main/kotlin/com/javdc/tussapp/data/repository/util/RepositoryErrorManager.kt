@@ -22,11 +22,9 @@ object RepositoryErrorManager {
             emit(AsyncResult.Loading())
             try {
                 emit(AsyncResult.Success(block()))
-
             } catch (e: CancellationException) {
                 // CancellationException should never be intercepted, throw it as-is
                 throw e
-
             } catch (e: Exception) {
                 emit(AsyncResult.Error(e.toAsyncError()))
             }
@@ -50,5 +48,4 @@ object RepositoryErrorManager {
         tryOrNull(logException = false) {
             Gson().fromJson(charStream(), GenericErrorDto::class.java).message
         }
-
 }

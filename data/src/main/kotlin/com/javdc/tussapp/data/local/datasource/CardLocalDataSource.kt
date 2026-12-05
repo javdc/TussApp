@@ -40,5 +40,4 @@ class CardLocalDataSourceImpl(private val cardDao: CardDao) : CardLocalDataSourc
 
     override suspend fun removeCardStatus(cardNumber: Long) =
         cardDao.removeCard(cardNumber)
-
 }

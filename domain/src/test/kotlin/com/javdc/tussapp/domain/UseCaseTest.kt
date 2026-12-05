@@ -111,5 +111,4 @@ class UseCaseTest {
         /* Then */
         assert(cardStatus is AsyncResult.Error<*>)
     }
-
 }

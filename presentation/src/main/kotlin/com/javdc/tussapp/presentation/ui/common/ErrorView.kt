@@ -25,7 +25,8 @@ class ErrorView(context: Context, attrs: AttributeSet) : FrameLayout(context, at
                 is AsyncError.ServerError -> {
                     errorViewTitleTextView.text = context.getString(R.string.error_generic_with_http_code, error.code)
                     errorViewMessageTextView.text = error.errorMessage?.takeIfNotBlank() ?: context.getString(
-                        R.string.error_generic_description)
+                        R.string.error_generic_description,
+                    )
                 }
                 is AsyncError.ConnectionError -> {
                     errorViewTitleTextView.text = context.getString(R.string.error_connection_error)
@@ -76,5 +77,4 @@ class ErrorView(context: Context, attrs: AttributeSet) : FrameLayout(context, at
                 }
             })
     }
-
 }

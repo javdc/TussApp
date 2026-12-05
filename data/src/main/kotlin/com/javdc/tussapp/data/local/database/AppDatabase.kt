@@ -13,7 +13,10 @@ import com.javdc.tussapp.data.local.model.LineDbo
 import com.javdc.tussapp.data.local.model.StopDbo
 import com.javdc.tussapp.data.local.model.StopLineCrossReferenceDbo
 
-@Database(entities = [FavoriteStopDbo::class, CardDbo::class, DateVersionDbo::class, StopDbo::class, LineDbo::class, StopLineCrossReferenceDbo::class], version = 1)
+@Database(
+    entities = [FavoriteStopDbo::class, CardDbo::class, DateVersionDbo::class, StopDbo::class, LineDbo::class, StopLineCrossReferenceDbo::class],
+    version = 1,
+)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun cardStatusDao(): CardDao
     abstract fun dateVersionDao(): DateVersionDao

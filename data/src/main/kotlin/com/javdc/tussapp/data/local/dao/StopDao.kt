@@ -45,5 +45,4 @@ interface StopDao {
         insertLines(lines)
         insertStopLineCrossReferences(stopLineCrossReferences)
     }
-
 }

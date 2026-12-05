@@ -9,11 +9,10 @@ import kotlinx.coroutines.flow.Flow
 
 class NoticeRepositoryImpl(
     private val noticeRemoteDataSource: NoticeRemoteDataSource,
-): NoticeRepository {
+) : NoticeRepository {
 
     override suspend fun getNotices(): Flow<AsyncResult<List<NoticeBo>>> =
         RepositoryErrorManager.wrap {
             noticeRemoteDataSource.getNotices()
         }
-
 }

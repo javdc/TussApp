@@ -10,8 +10,6 @@ interface GetStopEstimatesUseCase {
 }
 
 class GetStopEstimatesUseCaseImpl(private val repository: StopRepository) : GetStopEstimatesUseCase {
-    override suspend operator fun invoke(stopCode: Int): Flow<AsyncResult<StopEstimatesResponseBo>> {
-        return repository.getStopEstimates(stopCode)
-    }
-
+    override suspend operator fun invoke(stopCode: Int): Flow<AsyncResult<StopEstimatesResponseBo>> =
+        repository.getStopEstimates(stopCode)
 }

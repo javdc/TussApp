@@ -9,8 +9,6 @@ interface GetCardsFromLocalUseCase {
 }
 
 class GetCardsFromLocalUseCaseImpl(private val repository: CardRepository) : GetCardsFromLocalUseCase {
-    override suspend operator fun invoke(): Flow<List<CardBo>> {
-        return repository.getCardsFromLocal()
-    }
-
+    override suspend operator fun invoke(): Flow<List<CardBo>> =
+        repository.getCardsFromLocal()
 }

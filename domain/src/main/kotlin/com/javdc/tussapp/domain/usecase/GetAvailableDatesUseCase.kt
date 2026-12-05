@@ -10,8 +10,6 @@ interface GetAvailableDatesUseCase {
 }
 
 class GetAvailableDatesUseCaseImpl(private val dateRepository: DateRepository) : GetAvailableDatesUseCase {
-    override suspend operator fun invoke(): Flow<List<LocalDate>> {
-        return dateRepository.getDateVersionsFromLocal().map { list -> list.map { it.date } }
-    }
-
+    override suspend operator fun invoke(): Flow<List<LocalDate>> =
+        dateRepository.getDateVersionsFromLocal().map { list -> list.map { it.date } }
 }
