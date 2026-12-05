@@ -6,11 +6,11 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.javdc.tussapp.domain.model.StopBo
+import com.javdc.tussapp.domain.model.Stop
 import com.javdc.tussapp.presentation.R
 import com.javdc.tussapp.presentation.databinding.RowStopSuggestionBinding
 
-class StopSuggestionAdapter(private val listener: (Int, View) -> Unit) : ListAdapter<StopBo, StopSuggestionAdapter.ViewHolder>(stopSuggestionDiffCallback) {
+class StopSuggestionAdapter(private val listener: (Int, View) -> Unit) : ListAdapter<Stop, StopSuggestionAdapter.ViewHolder>(stopSuggestionDiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = RowStopSuggestionBinding.inflate(
@@ -27,11 +27,11 @@ class StopSuggestionAdapter(private val listener: (Int, View) -> Unit) : ListAda
         holder.itemView.setOnClickListener { listener(item.code, holder.itemView) }
     }
 
-    public override fun getItem(position: Int): StopBo = super.getItem(position)
+    public override fun getItem(position: Int): Stop = super.getItem(position)
 
     inner class ViewHolder(private val binding: RowStopSuggestionBinding) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: StopBo) {
+        fun bind(item: Stop) {
             binding.apply {
                 root.transitionName = root.context.getString(R.string.row_stop_suggestion_transition_name, item.code)
                 stopSuggestionDescriptionTextView.text = item.description
@@ -42,11 +42,11 @@ class StopSuggestionAdapter(private val listener: (Int, View) -> Unit) : ListAda
     }
 
     private companion object {
-        private val stopSuggestionDiffCallback = object : DiffUtil.ItemCallback<StopBo>() {
-            override fun areItemsTheSame(oldItem: StopBo, newItem: StopBo): Boolean =
+        private val stopSuggestionDiffCallback = object : DiffUtil.ItemCallback<Stop>() {
+            override fun areItemsTheSame(oldItem: Stop, newItem: Stop): Boolean =
                 oldItem.code == newItem.code
 
-            override fun areContentsTheSame(oldItem: StopBo, newItem: StopBo): Boolean =
+            override fun areContentsTheSame(oldItem: Stop, newItem: Stop): Boolean =
                 oldItem == newItem
         }
     }

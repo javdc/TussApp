@@ -10,8 +10,8 @@ import com.javdc.tussapp.domain.usecase.IsStopFavoriteUseCase
 import com.javdc.tussapp.domain.usecase.RemoveStopFromFavoritesUseCase
 import com.javdc.tussapp.domain.util.AsyncResult
 import com.javdc.tussapp.domain.util.map
-import com.javdc.tussapp.presentation.mapper.toVo
-import com.javdc.tussapp.presentation.model.StopEstimatesInfoVo
+import com.javdc.tussapp.presentation.mapper.toVO
+import com.javdc.tussapp.presentation.model.StopEstimatesInfoVO
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -25,8 +25,8 @@ class StopEstimatesViewModel @Inject constructor(
     private val removeStopFromFavoritesUseCase: RemoveStopFromFavoritesUseCase,
 ) : ViewModel() {
 
-    private val _stopEstimatesLiveData = MutableLiveData<AsyncResult<StopEstimatesInfoVo>>()
-    val stopEstimatesLiveData: LiveData<AsyncResult<StopEstimatesInfoVo>>
+    private val _stopEstimatesLiveData = MutableLiveData<AsyncResult<StopEstimatesInfoVO>>()
+    val stopEstimatesLiveData: LiveData<AsyncResult<StopEstimatesInfoVO>>
         get() = _stopEstimatesLiveData
 
     private val _stopFavoriteStatusLiveData = MutableLiveData<Boolean>()
@@ -36,7 +36,7 @@ class StopEstimatesViewModel @Inject constructor(
     fun fetchEstimates(stopCode: Int) {
         viewModelScope.launch(Dispatchers.IO) {
             getStopEstimatesUseCase(stopCode).collect { result ->
-                _stopEstimatesLiveData.postValue(result.map { it.toVo() })
+                _stopEstimatesLiveData.postValue(result.map { it.toVO() })
             }
         }
     }

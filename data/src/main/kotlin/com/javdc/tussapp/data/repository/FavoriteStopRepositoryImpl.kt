@@ -1,7 +1,7 @@
 package com.javdc.tussapp.data.repository
 
 import com.javdc.tussapp.data.local.datasource.FavoriteStopLocalDataSource
-import com.javdc.tussapp.domain.model.FavoriteStopBo
+import com.javdc.tussapp.domain.model.FavoriteStop
 import com.javdc.tussapp.domain.repository.FavoriteStopRepository
 import kotlinx.coroutines.flow.Flow
 
@@ -9,7 +9,7 @@ class FavoriteStopRepositoryImpl(
     private val favoriteStopLocalDataSource: FavoriteStopLocalDataSource,
 ) : FavoriteStopRepository {
 
-    override suspend fun getFavoriteStops(): Flow<List<FavoriteStopBo>> =
+    override suspend fun getFavoriteStops(): Flow<List<FavoriteStop>> =
         favoriteStopLocalDataSource.getFavoriteStops()
 
     override suspend fun addStopToFavorites(code: Int) =

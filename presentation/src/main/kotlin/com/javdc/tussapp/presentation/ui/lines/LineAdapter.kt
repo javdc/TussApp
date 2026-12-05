@@ -8,9 +8,9 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.javdc.tussapp.presentation.R
 import com.javdc.tussapp.presentation.databinding.RowLineBinding
-import com.javdc.tussapp.presentation.model.LineVo
+import com.javdc.tussapp.presentation.model.LineVO
 
-class LineAdapter(private val listener: (View, LineVo) -> Unit) : ListAdapter<LineVo, LineAdapter.ViewHolder>(lineDiffCallback) {
+class LineAdapter(private val listener: (View, LineVO) -> Unit) : ListAdapter<LineVO, LineAdapter.ViewHolder>(lineDiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = RowLineBinding.inflate(
@@ -29,7 +29,7 @@ class LineAdapter(private val listener: (View, LineVo) -> Unit) : ListAdapter<Li
 
     inner class ViewHolder(private val binding: RowLineBinding) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: LineVo) {
+        fun bind(item: LineVO) {
             binding.apply {
                 root.transitionName = root.context.getString(R.string.row_line_transition_name, item.id)
                 lineCodeTextView.text = item.label
@@ -41,11 +41,11 @@ class LineAdapter(private val listener: (View, LineVo) -> Unit) : ListAdapter<Li
     }
 
     private companion object {
-        private val lineDiffCallback = object : DiffUtil.ItemCallback<LineVo>() {
-            override fun areItemsTheSame(oldItem: LineVo, newItem: LineVo): Boolean =
+        private val lineDiffCallback = object : DiffUtil.ItemCallback<LineVO>() {
+            override fun areItemsTheSame(oldItem: LineVO, newItem: LineVO): Boolean =
                 oldItem.id == newItem.id
 
-            override fun areContentsTheSame(oldItem: LineVo, newItem: LineVo): Boolean =
+            override fun areContentsTheSame(oldItem: LineVO, newItem: LineVO): Boolean =
                 oldItem == newItem
         }
     }

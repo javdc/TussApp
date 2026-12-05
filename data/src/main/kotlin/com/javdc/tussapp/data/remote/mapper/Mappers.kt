@@ -5,51 +5,51 @@ import com.javdc.tussapp.common.util.serverDateFormatter
 import com.javdc.tussapp.common.util.serverDateTimeFormatter
 import com.javdc.tussapp.common.util.toLocalDateTime
 import com.javdc.tussapp.common.util.tryOrNull
-import com.javdc.tussapp.data.remote.model.CardDto
-import com.javdc.tussapp.data.remote.model.DateVersionDto
-import com.javdc.tussapp.data.remote.model.DestinationDto
-import com.javdc.tussapp.data.remote.model.EstimateDto
-import com.javdc.tussapp.data.remote.model.LineDto
-import com.javdc.tussapp.data.remote.model.LineStopDto
-import com.javdc.tussapp.data.remote.model.LineWithEstimatesDto
-import com.javdc.tussapp.data.remote.model.LinesResponseDto
-import com.javdc.tussapp.data.remote.model.NoticeDto
-import com.javdc.tussapp.data.remote.model.NoticeLineDto
-import com.javdc.tussapp.data.remote.model.NoticeStopDto
-import com.javdc.tussapp.data.remote.model.NoticesResponseDto
-import com.javdc.tussapp.data.remote.model.PositionDto
-import com.javdc.tussapp.data.remote.model.StopDto
-import com.javdc.tussapp.data.remote.model.StopEstimatesResponseDto
-import com.javdc.tussapp.data.remote.model.StopLineDto
-import com.javdc.tussapp.domain.model.CardBo
-import com.javdc.tussapp.domain.model.CardTypeBo
-import com.javdc.tussapp.domain.model.DateVersionBo
-import com.javdc.tussapp.domain.model.DestinationBo
-import com.javdc.tussapp.domain.model.EstimateBo
-import com.javdc.tussapp.domain.model.LineBo
-import com.javdc.tussapp.domain.model.LineStopBo
-import com.javdc.tussapp.domain.model.LineWithEstimatesBo
-import com.javdc.tussapp.domain.model.LinesResponseBo
-import com.javdc.tussapp.domain.model.NoticeBo
-import com.javdc.tussapp.domain.model.NoticeLineBo
-import com.javdc.tussapp.domain.model.NoticeStopBo
-import com.javdc.tussapp.domain.model.StopBo
-import com.javdc.tussapp.domain.model.StopEstimatesResponseBo
-import com.javdc.tussapp.domain.model.StopLineBo
+import com.javdc.tussapp.data.remote.model.CardDTO
+import com.javdc.tussapp.data.remote.model.DateVersionDTO
+import com.javdc.tussapp.data.remote.model.DestinationDTO
+import com.javdc.tussapp.data.remote.model.EstimateDTO
+import com.javdc.tussapp.data.remote.model.LineDTO
+import com.javdc.tussapp.data.remote.model.LineStopDTO
+import com.javdc.tussapp.data.remote.model.LineWithEstimatesDTO
+import com.javdc.tussapp.data.remote.model.LinesResponseDTO
+import com.javdc.tussapp.data.remote.model.NoticeDTO
+import com.javdc.tussapp.data.remote.model.NoticeLineDTO
+import com.javdc.tussapp.data.remote.model.NoticeStopDTO
+import com.javdc.tussapp.data.remote.model.NoticesResponseDTO
+import com.javdc.tussapp.data.remote.model.PositionDTO
+import com.javdc.tussapp.data.remote.model.StopDTO
+import com.javdc.tussapp.data.remote.model.StopEstimatesResponseDTO
+import com.javdc.tussapp.data.remote.model.StopLineDTO
+import com.javdc.tussapp.domain.model.Card
+import com.javdc.tussapp.domain.model.CardType
+import com.javdc.tussapp.domain.model.DateVersion
+import com.javdc.tussapp.domain.model.Destination
+import com.javdc.tussapp.domain.model.Estimate
+import com.javdc.tussapp.domain.model.Line
+import com.javdc.tussapp.domain.model.LineStop
+import com.javdc.tussapp.domain.model.LineWithEstimates
+import com.javdc.tussapp.domain.model.LinesResponse
+import com.javdc.tussapp.domain.model.Notice
+import com.javdc.tussapp.domain.model.NoticeLine
+import com.javdc.tussapp.domain.model.NoticeStop
+import com.javdc.tussapp.domain.model.Stop
+import com.javdc.tussapp.domain.model.StopEstimatesResponse
+import com.javdc.tussapp.domain.model.StopLine
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 
-fun NoticesResponseDto.toBo(): List<NoticeBo> =
-    notices?.map { it.toBo() }.orEmpty()
+fun NoticesResponseDTO.toDomain(): List<Notice> =
+    notices?.map { it.toDomain() }.orEmpty()
 
-fun NoticeDto.toBo() = NoticeBo(
+fun NoticeDTO.toDomain() = Notice(
     noticeId = noticeId,
     title = title,
     description = description,
     url = url,
-    lines = lines?.map { it.toBo() }.orEmpty(),
-    stops = stops?.map { it.toBo() }.orEmpty(),
+    lines = lines?.map { it.toDomain() }.orEmpty(),
+    stops = stops?.map { it.toDomain() }.orEmpty(),
     startDate = tryOrNull { startDate?.toLocalDateTime() },
     endDate = tryOrNull { endDate?.toLocalDateTime() },
     imageBase64 = imageBase64,
@@ -57,37 +57,37 @@ fun NoticeDto.toBo() = NoticeBo(
     showInHome = showInHome != 0,
 )
 
-fun NoticeLineDto.toBo() = NoticeLineBo(
+fun NoticeLineDTO.toDomain() = NoticeLine(
     lineId = lineId,
     name = name,
     label = label,
     color = color,
 )
 
-fun NoticeStopDto.toBo() = NoticeStopBo(
+fun NoticeStopDTO.toDomain() = NoticeStop(
     stopId = stopId,
     name = name,
 )
 
-fun StopEstimatesResponseDto.toBo() = StopEstimatesResponseBo(
+fun StopEstimatesResponseDTO.toDomain() = StopEstimatesResponse(
     code = code,
     description = description?.text,
-    latLng = position?.toBo(),
-    matchingLines = matchingLines?.map { it.toBo() }.orEmpty(),
+    latLng = position?.toDomain(),
+    matchingLines = matchingLines?.map { it.toDomain() }.orEmpty(),
 )
 
-fun PositionDto.toBo() = safeLet(lat, long) { lat, long ->
+fun PositionDTO.toDomain() = safeLet(lat, long) { lat, long ->
     Pair(lat / 1000000.toDouble(), long / 1000000.toDouble())
 }
 
-fun LineWithEstimatesDto.toBo() = LineWithEstimatesBo(
+fun LineWithEstimatesDTO.toDomain() = LineWithEstimates(
     id = id,
     label = label,
     color = color,
-    estimates = estimates?.map { it.toBo() }?.sortedBy { it.seconds }.orEmpty(),
+    estimates = estimates?.map { it.toDomain() }?.sortedBy { it.seconds }.orEmpty(),
 )
 
-fun EstimateDto.toBo() = EstimateBo(
+fun EstimateDTO.toDomain() = Estimate(
     vehicle = vehicle,
     destination = destination?.text?.removeSuffix(" - ÚLTIMO BUS")?.removeSuffix(".")?.trim(),
     distance = distance,
@@ -95,11 +95,11 @@ fun EstimateDto.toBo() = EstimateBo(
     isLast = attributes.contains("ultimo_bus"),
 )
 
-fun CardDto.toBo(cardNumber: Long?) = CardBo(
+fun CardDTO.toDomain(cardNumber: Long?) = Card(
     cardNumber = cardNumber ?: serialNumber,
     customName = null,
     serialNumber = serialNumber,
-    cardType = CardTypeBo.getByCode(passCode),
+    cardType = CardType.getByCode(passCode),
     passName = passName,
     lastOperation = lastOperation,
     validFrom = validFrom,
@@ -113,46 +113,46 @@ fun CardDto.toBo(cardNumber: Long?) = CardBo(
     expiry = expiry?.takeIf { it.isNotBlank() }?.takeIf { it != "31/12/2063" },
 )
 
-fun StopDto.toBo() = StopBo(
+fun StopDTO.toDomain() = Stop(
     code = code,
     description = description?.text,
-    lines = lines?.map { it.toBo() }.orEmpty(),
+    lines = lines?.map { it.toDomain() }.orEmpty(),
 )
 
-fun StopLineDto.toBo() = StopLineBo(
+fun StopLineDTO.toDomain() = StopLine(
     id = id,
     label = label,
     color = color,
 )
 
-fun LinesResponseDto.toBo() = LinesResponseBo(
+fun LinesResponseDTO.toDomain() = LinesResponse(
     date = tryOrNull { LocalDateTime.parse(date, serverDateTimeFormatter) },
-    availableLines = availableLines?.map { it.toBo() }.orEmpty(),
+    availableLines = availableLines?.map { it.toDomain() }.orEmpty(),
 )
 
-fun LineDto.toBo() = LineBo(
+fun LineDTO.toDomain() = Line(
     id = id,
     label = label,
     subline = subline,
     description = description?.text,
     color = color,
-    destinations = destinations?.map { it.toBo() }.orEmpty(),
+    destinations = destinations?.map { it.toDomain() }.orEmpty(),
 )
 
-fun DestinationDto.toBo() = DestinationBo(
+fun DestinationDTO.toDomain() = Destination(
     direction = direction,
     destinationName = destination?.text,
     startTime = startTime,
     endTime = endTime,
 )
 
-fun List<DateVersionDto>.toBo(): List<DateVersionBo> =
-    mapNotNull { it.toBo() }
+fun List<DateVersionDTO>.toDomain(): List<DateVersion> =
+    mapNotNull { it.toDomain() }
 
-fun DateVersionDto.toBo(): DateVersionBo? =
-    tryOrNull { LocalDate.parse(date, serverDateFormatter)?.let { DateVersionBo(it, version ?: -1) } }
+fun DateVersionDTO.toDomain(): DateVersion? =
+    tryOrNull { LocalDate.parse(date, serverDateFormatter)?.let { DateVersion(it, version ?: -1) } }
 
-fun LineStopDto.toBo() = LineStopBo(
+fun LineStopDTO.toDomain() = LineStop(
     code = code,
     description = description?.text,
     startTime = tryOrNull { startTime?.takeIf { it != "-" }?.let { LocalTime.parse(it) } },

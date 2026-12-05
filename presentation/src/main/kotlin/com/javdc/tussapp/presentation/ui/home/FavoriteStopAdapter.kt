@@ -6,11 +6,11 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.javdc.tussapp.domain.model.FavoriteStopBo
+import com.javdc.tussapp.domain.model.FavoriteStop
 import com.javdc.tussapp.presentation.R
 import com.javdc.tussapp.presentation.databinding.RowFavoriteStopBinding
 
-class FavoriteStopAdapter(private val listener: (Int, View) -> Unit) : ListAdapter<FavoriteStopBo, FavoriteStopAdapter.ViewHolder>(favoriteStopDiffCallback) {
+class FavoriteStopAdapter(private val listener: (Int, View) -> Unit) : ListAdapter<FavoriteStop, FavoriteStopAdapter.ViewHolder>(favoriteStopDiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = RowFavoriteStopBinding.inflate(
@@ -29,7 +29,7 @@ class FavoriteStopAdapter(private val listener: (Int, View) -> Unit) : ListAdapt
 
     inner class ViewHolder(private val binding: RowFavoriteStopBinding) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: FavoriteStopBo) {
+        fun bind(item: FavoriteStop) {
             binding.apply {
                 root.transitionName = root.context.getString(R.string.row_favorite_stop_transition_name, item.code)
                 favoriteStopButton.text = item.code.toString()
@@ -38,11 +38,11 @@ class FavoriteStopAdapter(private val listener: (Int, View) -> Unit) : ListAdapt
     }
 
     private companion object {
-        private val favoriteStopDiffCallback = object : DiffUtil.ItemCallback<FavoriteStopBo>() {
-            override fun areItemsTheSame(oldItem: FavoriteStopBo, newItem: FavoriteStopBo): Boolean =
+        private val favoriteStopDiffCallback = object : DiffUtil.ItemCallback<FavoriteStop>() {
+            override fun areItemsTheSame(oldItem: FavoriteStop, newItem: FavoriteStop): Boolean =
                 oldItem.code == newItem.code
 
-            override fun areContentsTheSame(oldItem: FavoriteStopBo, newItem: FavoriteStopBo): Boolean =
+            override fun areContentsTheSame(oldItem: FavoriteStop, newItem: FavoriteStop): Boolean =
                 oldItem == newItem
         }
     }

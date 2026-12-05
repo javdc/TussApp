@@ -1,19 +1,19 @@
 package com.javdc.tussapp.domain.repository
 
-import com.javdc.tussapp.domain.model.LineStopBo
-import com.javdc.tussapp.domain.model.LinesResponseBo
-import com.javdc.tussapp.domain.model.StopBo
-import com.javdc.tussapp.domain.model.StopEstimatesResponseBo
+import com.javdc.tussapp.domain.model.LineStop
+import com.javdc.tussapp.domain.model.LinesResponse
+import com.javdc.tussapp.domain.model.Stop
+import com.javdc.tussapp.domain.model.StopEstimatesResponse
 import com.javdc.tussapp.domain.util.AsyncResult
 import kotlinx.coroutines.flow.Flow
 import java.time.LocalDateTime
 
 interface StopRepository {
-    suspend fun getStopEstimates(stopCode: Int): Flow<AsyncResult<StopEstimatesResponseBo>>
-    suspend fun getStops(version: Int): Flow<AsyncResult<List<StopBo>>>
-    suspend fun getLines(date: LocalDateTime): Flow<AsyncResult<LinesResponseBo>>
-    suspend fun getLineDirectionStops(lineId: Int, direction: Int, date: LocalDateTime): Flow<AsyncResult<List<LineStopBo>>>
-    suspend fun getStopsWithLinesFromLocal(): Flow<List<StopBo>>
+    suspend fun getStopEstimates(stopCode: Int): Flow<AsyncResult<StopEstimatesResponse>>
+    suspend fun getStops(version: Int): Flow<AsyncResult<List<Stop>>>
+    suspend fun getLines(date: LocalDateTime): Flow<AsyncResult<LinesResponse>>
+    suspend fun getLineDirectionStops(lineId: Int, direction: Int, date: LocalDateTime): Flow<AsyncResult<List<LineStop>>>
+    suspend fun getStopsWithLinesFromLocal(): Flow<List<Stop>>
     suspend fun getStopsSyncedVersion(): Int?
     suspend fun syncStopsInLocal(version: Int): AsyncResult<Unit>
 }
