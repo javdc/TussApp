@@ -24,23 +24,23 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out sources
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Set up JDK ${{ env.JAVA_VERSION }}
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@v6
         with:
           validate-wrappers: true
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools platforms;android-37.0'
 
@@ -58,7 +58,7 @@ jobs:
 
       - name: Upload test and lint reports
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7
         with:
           name: reports
           path: |
@@ -78,23 +78,23 @@ jobs:
       pull-requests: write
     steps:
       - name: Check out sources
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Set up JDK ${{ env.JAVA_VERSION }}
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@v6
         with:
           validate-wrappers: true
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        uses: android-actions/setup-android@v4
         with:
           packages: 'platform-tools platforms;android-37.0'
 
@@ -106,7 +106,7 @@ jobs:
 
       - name: Upload Spotless log
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7
         with:
           name: spotless-log
           path: ${{ runner.temp }}/spotless-check.log
@@ -117,7 +117,7 @@ jobs:
       - name: Replace Spotless comment on PR
         if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.formatting.outcome == 'failure' && !github.event.pull_request.head.repo.fork && github.actor != 'dependabot[bot]' }}
         continue-on-error: true
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
@@ -302,7 +302,7 @@ jobs:
       - name: Remove stale Spotless comments
         if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.formatting.outcome == 'success' && !github.event.pull_request.head.repo.fork && github.actor != 'dependabot[bot]' }}
         continue-on-error: true
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        uses: actions/github-script@v9
         with:
           script: |
             const { owner, repo } = context.repo;
