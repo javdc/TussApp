@@ -102,7 +102,7 @@ jobs:
         id: formatting
         run: |
           set -o pipefail
-          ./gradlew spotlessCheck --continue --console=plain --stacktrace 2>&1 | tee "${RUNNER_TEMP}/spotless-check.log"
+          ./gradlew spotlessCheck --continue --console=plain 2>&1 | tee "${RUNNER_TEMP}/spotless-check.log"
 
       - name: Upload Spotless log
         if: ${{ !cancelled() }}
@@ -124,6 +124,12 @@ jobs:
             const logPath = `${process.env.RUNNER_TEMP}/spotless-check.log`;
             const output = fs.existsSync(logPath) ? fs.readFileSync(logPath, 'utf8') : '';
             const marker = 'The following files had format violations:';
+            const blockEndPatterns = [
+              /\n\* Try:/,
+              /\nBUILD FAILED/,
+              /\n\s*Run '\.\/gradlew spotlessApply'/,
+              /\n\tat /,
+            ];
 
             let issues;
             if (output.includes(marker)) {
@@ -131,10 +137,12 @@ jobs:
               let index = output.indexOf(marker);
               while (index !== -1) {
                 const start = index + marker.length;
-                const endCandidates = [
-                  output.indexOf('\n* Try:', start),
-                  output.indexOf('\nBUILD FAILED', start),
-                ].filter((candidate) => candidate !== -1);
+                const endCandidates = blockEndPatterns
+                  .map((pattern) => {
+                    const match = pattern.exec(output.slice(start));
+                    return match ? start + match.index : -1;
+                  })
+                  .filter((candidate) => candidate !== -1);
                 const end = endCandidates.length > 0 ? Math.min(...endCandidates) : output.length;
 
                 blocks.push(output.slice(start, end).trim());
