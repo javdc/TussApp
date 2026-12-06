@@ -144,8 +144,21 @@ jobs:
                   })
                   .filter((candidate) => candidate !== -1);
                 const end = endCandidates.length > 0 ? Math.min(...endCandidates) : output.length;
+                let block = output.slice(start, end).trim();
 
-                blocks.push(output.slice(start, end).trim());
+                // Spotless prints paths relative to each subproject. Prefix the module
+                // so identical relative paths from different modules stay distinguishable.
+                const taskLines = output.slice(0, index).match(/Execution failed for task '([^']+)'/g) || [];
+                const taskLine = taskLines[taskLines.length - 1] || '';
+                const task = (taskLine.match(/'([^']+)'/) || [])[1] || '';
+                const modulePath = task.split(':').filter(Boolean).slice(0, -1).join('/');
+                if (modulePath) {
+                  block = block.replace(/^( {0,7})(\S+\.(?:kt|kts))$/gm, (line, indent, file) =>
+                    `${indent}${modulePath}/${file}`
+                  );
+                }
+
+                blocks.push(block);
                 index = output.indexOf(marker, end);
               }
               issues = `${marker}\n${blocks.join('\n\n')}`.trim();
@@ -153,13 +166,83 @@ jobs:
               issues = output.trim();
             }
 
-            const maxChars = 60000;
-            if (issues.length > maxChars) {
-              issues = `${issues.slice(0, maxChars)}\n... (truncated)`;
+            const maxChars = 55000;
+            const truncated = issues.length > maxChars;
+            if (truncated) {
+              const lastNewline = issues.lastIndexOf('\n', maxChars);
+              issues = issues.slice(0, lastNewline !== -1 ? lastNewline : maxChars);
             }
 
-            // Keep any Markdown code fences in the log from closing our fence.
-            issues = issues.replace(/```/g, "'''");
+            const lines = issues.split('\n');
+            const sections = [];
+            const otherFiles = [];
+            for (let i = 0; i < lines.length; i++) {
+              const path = lines[i].trim();
+              const nextLine = lines.slice(i + 1).find((line) => line.trim() !== '');
+              const leading = lines[i].match(/^ */)[0].length;
+              const isPath = leading <= 7 && /\.(?:kt|kts)$/.test(path);
+
+              if (isPath && nextLine && nextLine.includes('@@')) {
+                sections.push({ path, lines: [] });
+              } else if (isPath) {
+                otherFiles.push(path);
+              } else if (sections.length > 0 && (path === '' || leading >= 8)) {
+                sections[sections.length - 1].lines.push(lines[i]);
+              }
+            }
+
+            const diffSections = sections
+              .map((section) => {
+                while (section.lines.length > 0 && section.lines[0].trim() === '') {
+                  section.lines.shift();
+                }
+                while (section.lines.length > 0 && section.lines[section.lines.length - 1].trim() === '') {
+                  section.lines.pop();
+                }
+                if (section.lines.length === 0) {
+                  return '';
+                }
+
+                const indents = section.lines
+                  .filter((line) => line.trim() !== '')
+                  .map((line) => line.match(/^ */)[0].length);
+                const indent = Math.min(...indents);
+                const dedented = section.lines.map((line) => {
+                  if (line.trim() === '') {
+                    return '';
+                  }
+                  const leading = line.match(/^ */)[0].length;
+                  const content = line.slice(Math.min(indent, leading));
+                  const marker = content[0];
+                  if (marker === '+' || marker === '-' || marker === ' ') {
+                    // Spotless renders spaces as '·' and tabs as '\t' in its diff output.
+                    return marker + content.slice(1).replace(/\u00b7/g, ' ').replace(/\\t/g, '\t');
+                  }
+                  return content;
+                });
+
+                const safePath = section.path.replace(/`/g, '\\`');
+                return ['**`' + safePath + '`**', '````diff', ...dedented, '````'].join('\n');
+              })
+              .filter((section) => section !== '');
+
+            let details;
+            if (diffSections.length > 0) {
+              details = diffSections.join('\n\n');
+              if (otherFiles.length > 0) {
+                const list = otherFiles
+                  .map((file) => `- \`${file.replace(/`/g, '\\`')}\``)
+                  .join('\n');
+                details += `\n\n**Also flagged (diff omitted by Spotless):**\n${list}`;
+              }
+            } else {
+              const escaped = issues.replace(/```/g, "'''");
+              details = ['````text', escaped || 'No Spotless output was captured. See the `Formatting` job log.', '````'].join('\n');
+            }
+
+            if (truncated) {
+              details += '\n\n... (truncated)';
+            }
 
             const { owner, repo } = context.repo;
             const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
@@ -174,9 +257,7 @@ jobs:
               '<details>',
               '<summary>Spotless output</summary>',
               '',
-              '```text',
-              issues || 'No Spotless output was captured. See the `Formatting` job log.',
-              '```',
+              details,
               '',
               '</details>',
             ].join('\n');
