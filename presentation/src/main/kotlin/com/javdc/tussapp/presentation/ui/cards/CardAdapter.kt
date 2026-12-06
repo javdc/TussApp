@@ -7,14 +7,17 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.javdc.tussapp.presentation.R
 import com.javdc.tussapp.presentation.databinding.RowCardBinding
-import com.javdc.tussapp.presentation.model.CardVo
+import com.javdc.tussapp.presentation.model.CardVO
 import com.javdc.tussapp.presentation.util.formatCardNumberToString
 
-class CardAdapter(private val onClickEdit: (CardVo) -> Unit, private val onClickDelete: (CardVo) -> Unit) : ListAdapter<CardVo, CardAdapter.ViewHolder>(cardDiffCallback) {
+class CardAdapter(private val onClickEdit: (CardVO) -> Unit, private val onClickDelete: (CardVO) -> Unit) :
+    ListAdapter<CardVO, CardAdapter.ViewHolder>(cardDiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = RowCardBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
+            LayoutInflater.from(parent.context),
+            parent,
+            false,
         )
         return ViewHolder(binding)
     }
@@ -26,29 +29,30 @@ class CardAdapter(private val onClickEdit: (CardVo) -> Unit, private val onClick
 
     inner class ViewHolder(private val binding: RowCardBinding) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: CardVo) {
+        fun bind(item: CardVO) {
             setUpCardInfo(item)
             setUpCardButtons(item)
             setUpCardStyle(item)
         }
 
-        private fun setUpCardInfo(item: CardVo) {
+        private fun setUpCardInfo(item: CardVO) {
             binding.apply {
                 cardNumberTextView.text = item.cardNumber.formatCardNumberToString()
                 cardCustomNameTextView.text = item.customName
                 cardTitleTextView.text = item.passName
-                cardBalanceTextView.text = item.eurosBalance?: item.tripsBalance?.let { root.context.resources.getQuantityString(R.plurals.card_trips_format, it, it) }
+                cardBalanceTextView.text = item.eurosBalance
+                    ?: item.tripsBalance?.let { root.context.resources.getQuantityString(R.plurals.card_trips_format, it, it) }
             }
         }
 
-        private fun setUpCardButtons(item: CardVo) {
+        private fun setUpCardButtons(item: CardVO) {
             binding.apply {
                 cardEditButton.setOnClickListener { onClickEdit(item) }
                 cardDeleteButton.setOnClickListener { onClickDelete(item) }
             }
         }
 
-        private fun setUpCardStyle(item: CardVo) {
+        private fun setUpCardStyle(item: CardVO) {
             binding.apply {
                 cardCardView.setCardBackgroundColor(item.primaryColorInt)
                 cardBottomColorView.setBackgroundColor(item.secondaryColorInt)
@@ -60,15 +64,14 @@ class CardAdapter(private val onClickEdit: (CardVo) -> Unit, private val onClick
                 cardTitleTextView.setTextColor(item.primaryColorInt)
             }
         }
-
     }
 
     private companion object {
-        private val cardDiffCallback = object : DiffUtil.ItemCallback<CardVo>() {
-            override fun areItemsTheSame(oldItem: CardVo, newItem: CardVo): Boolean =
+        private val cardDiffCallback = object : DiffUtil.ItemCallback<CardVO>() {
+            override fun areItemsTheSame(oldItem: CardVO, newItem: CardVO): Boolean =
                 oldItem.cardNumber == newItem.cardNumber
 
-            override fun areContentsTheSame(oldItem: CardVo, newItem: CardVo): Boolean =
+            override fun areContentsTheSame(oldItem: CardVO, newItem: CardVO): Boolean =
                 oldItem == newItem
         }
     }

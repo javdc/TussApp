@@ -11,8 +11,6 @@ class SyncDateVersionsUseCaseImpl(
     private val dateRepository: DateRepository,
 ) : SyncDateVersionsUseCase {
 
-    override suspend operator fun invoke(): AsyncResult<Unit> {
-        return dateRepository.syncDateVersionsInLocal()
-    }
-
+    override suspend operator fun invoke(): AsyncResult<Unit> =
+        dateRepository.syncDateVersionsInLocal()
 }

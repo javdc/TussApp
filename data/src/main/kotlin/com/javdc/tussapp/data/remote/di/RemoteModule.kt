@@ -153,5 +153,4 @@ object RemoteModule {
     @Singleton
     fun provideStopRemoteDataSource(stopService: StopService): StopRemoteDataSource =
         StopRemoteDataSourceImpl(stopService)
-
 }

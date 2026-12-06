@@ -2,6 +2,7 @@
     <img alt="Logo" src="./app/src/main/ic_launcher-playstore.png" width="150" />
     <h1>TussApp</h1>
     <h5>🚍 A modern, open-source Android app for real-time public transport information in Seville, Spain 🚍</h5>
+    <a href="https://github.com/javdc/TussApp/actions/workflows/android-ci.yml"><img alt="Android CI" src="https://github.com/javdc/TussApp/actions/workflows/android-ci.yml/badge.svg"></a>
     <a href="https://github.com/javdc/TussApp/releases"><img alt="GitHub release" src="https://img.shields.io/github/release/javdc/TussApp.svg"></a>
     <a href="https://github.com/javdc/TussApp/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/javdc/TussApp/total.svg"></a>
     <a href="https://www.gnu.org/licenses/gpl-3.0"><img alt="License: GPLv3" src="https://img.shields.io/badge/License-GPL%20v3-blue.svg"></a>

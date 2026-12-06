@@ -1,0 +1,15 @@
+root = true
+
+# Rules used by ktlint (invoked through Spotless) and the ktlint IDE plugin
+[*.{kt,kts}]
+max_line_length = 160
+ij_kotlin_allow_trailing_comma = true
+ij_kotlin_allow_trailing_comma_on_call_site = true
+ktlint_standard_function-signature = disabled
+ktlint_standard_class-signature = disabled
+ktlint_standard_function-literal = disabled
+ktlint_standard_value-parameter-comment = disabled
+
+# buildSrc config values intentionally mirror Gradle DSL property names.
+[buildSrc/**/*.kt]
+ktlint_standard_property-naming = disabled

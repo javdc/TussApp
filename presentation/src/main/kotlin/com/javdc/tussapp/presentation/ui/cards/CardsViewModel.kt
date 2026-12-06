@@ -9,8 +9,8 @@ import com.javdc.tussapp.domain.usecase.GetCardsFromLocalUseCase
 import com.javdc.tussapp.domain.usecase.RemoveCardFromLocalUseCase
 import com.javdc.tussapp.domain.usecase.SyncCardsUseCase
 import com.javdc.tussapp.domain.util.AsyncResult
-import com.javdc.tussapp.presentation.mapper.toVo
-import com.javdc.tussapp.presentation.model.CardVo
+import com.javdc.tussapp.presentation.mapper.toVO
+import com.javdc.tussapp.presentation.model.CardVO
 import com.javdc.tussapp.presentation.util.Event
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -22,11 +22,11 @@ class CardsViewModel @Inject constructor(
     private val getCardsFromLocalUseCase: GetCardsFromLocalUseCase,
     private val syncCardsUseCase: SyncCardsUseCase,
     private val getCardAndSaveInLocalUseCase: GetCardAndSaveInLocalUseCase,
-    private val removeCardFromLocalUseCase: RemoveCardFromLocalUseCase
+    private val removeCardFromLocalUseCase: RemoveCardFromLocalUseCase,
 ) : ViewModel() {
 
-    private val _cardsLiveData = MutableLiveData<List<CardVo>>()
-    val cardsLiveData: LiveData<List<CardVo>>
+    private val _cardsLiveData = MutableLiveData<List<CardVO>>()
+    val cardsLiveData: LiveData<List<CardVO>>
         get() = _cardsLiveData
 
     private val _cardsSyncStatusLiveData = MutableLiveData<AsyncResult<Unit>>()
@@ -49,7 +49,7 @@ class CardsViewModel @Inject constructor(
     private fun observeCardsFromLocal() {
         viewModelScope.launch(Dispatchers.IO) {
             getCardsFromLocalUseCase().collect { cards ->
-                _cardsLiveData.postValue(cards.map { it.toVo() })
+                _cardsLiveData.postValue(cards.map { it.toVO() })
             }
         }
     }
@@ -76,5 +76,4 @@ class CardsViewModel @Inject constructor(
             removeCardFromLocalUseCase(cardNumber)
         }
     }
-
 }

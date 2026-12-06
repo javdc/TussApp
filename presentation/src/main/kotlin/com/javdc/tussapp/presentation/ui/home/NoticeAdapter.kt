@@ -13,29 +13,32 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewbinding.ViewBinding
 import com.bumptech.glide.Glide
 import com.javdc.tussapp.common.util.tryOrNull
-import com.javdc.tussapp.domain.model.NoticeBo
+import com.javdc.tussapp.domain.model.Notice
 import com.javdc.tussapp.presentation.databinding.RowNoticeBigImageBinding
 import com.javdc.tussapp.presentation.databinding.RowNoticeBinding
 
-class NoticeAdapter: ListAdapter<NoticeBo, NoticeAdapter.NoticeViewHolder>(noticeDiffCallback) {
+class NoticeAdapter : ListAdapter<Notice, NoticeAdapter.NoticeViewHolder>(noticeDiffCallback) {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NoticeViewHolder {
-        return when (viewType) {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NoticeViewHolder =
+        when (viewType) {
             NOTICE_TYPE_NORMAL -> NormalNoticeViewHolder(
                 RowNoticeBinding.inflate(
-                    LayoutInflater.from(parent.context), parent, false
-                )
+                    LayoutInflater.from(parent.context),
+                    parent,
+                    false,
+                ),
             )
 
             NOTICE_TYPE_BIG_IMAGE -> BigImageNoticeViewHolder(
                 RowNoticeBigImageBinding.inflate(
-                    LayoutInflater.from(parent.context), parent, false
-                )
+                    LayoutInflater.from(parent.context),
+                    parent,
+                    false,
+                ),
             )
 
             else -> throw IllegalArgumentException("Invalid view type")
         }
-    }
 
     override fun onBindViewHolder(holder: NoticeViewHolder, position: Int) {
         val item = getItem(position)
@@ -48,11 +51,11 @@ class NoticeAdapter: ListAdapter<NoticeBo, NoticeAdapter.NoticeViewHolder>(notic
     }
 
     abstract class NoticeViewHolder(binding: ViewBinding) : RecyclerView.ViewHolder(binding.root) {
-        abstract fun bind(item: NoticeBo)
+        abstract fun bind(item: Notice)
     }
 
     inner class NormalNoticeViewHolder(private val binding: RowNoticeBinding) : NoticeViewHolder(binding) {
-        override fun bind(item: NoticeBo) {
+        override fun bind(item: Notice) {
             binding.apply {
                 rowNoticeTitle.text = item.title
                 rowNoticeDescription.text = item.description
@@ -65,8 +68,8 @@ class NoticeAdapter: ListAdapter<NoticeBo, NoticeAdapter.NoticeViewHolder>(notic
                             .load(imageByteArray)
                             .into(rowNoticeIconImageView)
                     } ?: run {
-                        rowNoticeIconImageView.isVisible = false
-                    }
+                    rowNoticeIconImageView.isVisible = false
+                }
                 item.url?.let { url ->
                     root.setOnClickListener {
                         val intent = Intent(Intent.ACTION_VIEW, url.toUri())
@@ -78,7 +81,7 @@ class NoticeAdapter: ListAdapter<NoticeBo, NoticeAdapter.NoticeViewHolder>(notic
     }
 
     inner class BigImageNoticeViewHolder(private val binding: RowNoticeBigImageBinding) : NoticeViewHolder(binding) {
-        override fun bind(item: NoticeBo) {
+        override fun bind(item: Notice) {
             binding.apply {
                 item.imageBase64
                     ?.let { tryOrNull { Base64.decode(it, Base64.DEFAULT) } }
@@ -103,11 +106,11 @@ class NoticeAdapter: ListAdapter<NoticeBo, NoticeAdapter.NoticeViewHolder>(notic
         private const val NOTICE_TYPE_NORMAL = 0
         private const val NOTICE_TYPE_BIG_IMAGE = 1
 
-        private val noticeDiffCallback = object : DiffUtil.ItemCallback<NoticeBo>() {
-            override fun areItemsTheSame(oldItem: NoticeBo, newItem: NoticeBo): Boolean =
+        private val noticeDiffCallback = object : DiffUtil.ItemCallback<Notice>() {
+            override fun areItemsTheSame(oldItem: Notice, newItem: Notice): Boolean =
                 oldItem.noticeId == newItem.noticeId
 
-            override fun areContentsTheSame(oldItem: NoticeBo, newItem: NoticeBo): Boolean =
+            override fun areContentsTheSame(oldItem: Notice, newItem: Notice): Boolean =
                 oldItem == newItem
         }
     }

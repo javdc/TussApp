@@ -10,8 +10,8 @@ import com.javdc.tussapp.domain.usecase.GetAvailableDatesUseCase
 import com.javdc.tussapp.domain.usecase.GetLinesUseCase
 import com.javdc.tussapp.domain.util.AsyncResult
 import com.javdc.tussapp.domain.util.map
-import com.javdc.tussapp.presentation.mapper.toVo
-import com.javdc.tussapp.presentation.model.LinesInfoVo
+import com.javdc.tussapp.presentation.mapper.toVO
+import com.javdc.tussapp.presentation.model.LinesInfoVO
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -25,8 +25,8 @@ class LinesViewModel @Inject constructor(
     private val getLinesUseCase: GetLinesUseCase,
 ) : ViewModel() {
 
-    private val _linesLiveData = MutableLiveData<AsyncResult<LinesInfoVo>>()
-    val linesLiveData: LiveData<AsyncResult<LinesInfoVo>>
+    private val _linesLiveData = MutableLiveData<AsyncResult<LinesInfoVO>>()
+    val linesLiveData: LiveData<AsyncResult<LinesInfoVO>>
         get() = _linesLiveData
 
     private var availableDatesUtcTimestamps = emptyList<Long>()
@@ -52,7 +52,7 @@ class LinesViewModel @Inject constructor(
                     selectedDateTime = result.data.date ?: lastTriedDateTime
                     lastTriedDateTime = selectedDateTime
                 }
-                _linesLiveData.postValue(result.map { it.toVo() })
+                _linesLiveData.postValue(result.map { it.toVO() })
             }
         }
     }

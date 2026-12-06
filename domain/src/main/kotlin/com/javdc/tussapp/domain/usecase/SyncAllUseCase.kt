@@ -25,9 +25,8 @@ class SyncAllUseCaseImpl(
                 },
                 async {
                     syncCardsUseCase()
-                }
+                },
             ).awaitAll().mapToSingleAsyncResult()
         }
     }
-
 }

@@ -1,11 +1,10 @@
 package com.javdc.tussapp.data.remote.api
 
-import com.javdc.tussapp.data.remote.model.DateVersionDto
+import com.javdc.tussapp.data.remote.model.DateVersionDTO
 import retrofit2.http.GET
 
 interface DateService {
 
     @GET("/INFOTUS/api/v2/fechas")
-    suspend fun getDates(): List<DateVersionDto>
-
+    suspend fun getDates(): List<DateVersionDTO>
 }

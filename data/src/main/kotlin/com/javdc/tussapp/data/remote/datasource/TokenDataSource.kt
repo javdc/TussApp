@@ -1,10 +1,10 @@
 package com.javdc.tussapp.data.remote.datasource
 
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import com.javdc.tussapp.common.util.tryOrNull
 import com.javdc.tussapp.data.remote.api.AuthService
-import com.javdc.tussapp.data.remote.model.TokenResponseDto
-import androidx.core.content.edit
+import com.javdc.tussapp.data.remote.model.TokenResponseDTO
 
 interface TokenDataSource {
     fun getAccessToken(): String?
@@ -49,7 +49,7 @@ class TokenDataSourceImpl(
     private fun isExpired(expiryKey: String): Boolean =
         System.currentTimeMillis() + EXPIRY_MARGIN_MILLIS >= sharedPreferences.getLong(expiryKey, Long.MAX_VALUE)
 
-    private suspend fun getTokenFromRemote(): TokenResponseDto =
+    private suspend fun getTokenFromRemote(): TokenResponseDTO =
         authService
             .getToken(
                 grantType = "password",
@@ -59,7 +59,7 @@ class TokenDataSourceImpl(
                 password = OAUTH_PASSWORD,
             )
 
-    private suspend fun refreshTokenFromRemote(refreshToken: String): TokenResponseDto =
+    private suspend fun refreshTokenFromRemote(refreshToken: String): TokenResponseDTO =
         authService
             .refreshToken(
                 grantType = "refresh_token",
@@ -79,5 +79,4 @@ class TokenDataSourceImpl(
         private const val OAUTH_USERNAME = "infotus-usermobile@tussam.es"
         private const val OAUTH_PASSWORD = "Tu\$\$4m.-1nf0tu\$_U\$3rmob1l3"
     }
-
 }

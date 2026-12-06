@@ -14,7 +14,7 @@ import com.javdc.tussapp.presentation.util.applySafeInsets
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class MainActivity: AppCompatActivity() {
+class MainActivity : AppCompatActivity() {
 
     private var binding: ActivityMainBinding? = null
 
@@ -54,5 +54,4 @@ class MainActivity: AppCompatActivity() {
         binding = null
         super.onDestroy()
     }
-
 }

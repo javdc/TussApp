@@ -8,15 +8,17 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.javdc.tussapp.common.util.safeLet
-import com.javdc.tussapp.domain.model.LineStopBo
+import com.javdc.tussapp.domain.model.LineStop
 import com.javdc.tussapp.presentation.R
 import com.javdc.tussapp.presentation.databinding.RowLineStopBinding
 
-class LineStopAdapter(private val listener: (Int, View) -> Unit) : ListAdapter<LineStopBo, LineStopAdapter.ViewHolder>(lineStopDiffCallback) {
+class LineStopAdapter(private val listener: (Int, View) -> Unit) : ListAdapter<LineStop, LineStopAdapter.ViewHolder>(lineStopDiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = RowLineStopBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
+            LayoutInflater.from(parent.context),
+            parent,
+            false,
         )
         return ViewHolder(binding)
     }
@@ -29,7 +31,7 @@ class LineStopAdapter(private val listener: (Int, View) -> Unit) : ListAdapter<L
 
     inner class ViewHolder(private val binding: RowLineStopBinding) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: LineStopBo, position: Int) {
+        fun bind(item: LineStop, position: Int) {
             binding.apply {
                 root.transitionName = root.context.getString(R.string.row_stop_transition_name, item.code)
                 lineStopTopLineView.isVisible = position != 0
@@ -41,15 +43,14 @@ class LineStopAdapter(private val listener: (Int, View) -> Unit) : ListAdapter<L
                 }
             }
         }
-
     }
 
     private companion object {
-        private val lineStopDiffCallback = object : DiffUtil.ItemCallback<LineStopBo>() {
-            override fun areItemsTheSame(oldItem: LineStopBo, newItem: LineStopBo): Boolean =
+        private val lineStopDiffCallback = object : DiffUtil.ItemCallback<LineStop>() {
+            override fun areItemsTheSame(oldItem: LineStop, newItem: LineStop): Boolean =
                 oldItem.code == newItem.code
 
-            override fun areContentsTheSame(oldItem: LineStopBo, newItem: LineStopBo): Boolean =
+            override fun areContentsTheSame(oldItem: LineStop, newItem: LineStop): Boolean =
                 oldItem == newItem
         }
     }

@@ -4,7 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.javdc.tussapp.domain.model.LineStopBo
+import com.javdc.tussapp.domain.model.LineStop
 import com.javdc.tussapp.domain.usecase.GetLineDirectionStopsUseCase
 import com.javdc.tussapp.domain.util.AsyncResult
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -20,8 +20,8 @@ class DirectionStopsViewModel @Inject constructor(
 
     private var stopsAlreadyLoaded = false
 
-    private val _stopsLiveData = MutableLiveData<AsyncResult<List<LineStopBo>>>()
-    val stopsLiveData: LiveData<AsyncResult<List<LineStopBo>>>
+    private val _stopsLiveData = MutableLiveData<AsyncResult<List<LineStop>>>()
+    val stopsLiveData: LiveData<AsyncResult<List<LineStop>>>
         get() = _stopsLiveData
 
     fun fetchStopsIfNeeded(lineId: Int, direction: Int, date: LocalDateTime) {
@@ -38,5 +38,4 @@ class DirectionStopsViewModel @Inject constructor(
             }
         }
     }
-
 }

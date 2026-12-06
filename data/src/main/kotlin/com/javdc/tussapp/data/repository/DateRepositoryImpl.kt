@@ -3,7 +3,7 @@ package com.javdc.tussapp.data.repository
 import com.javdc.tussapp.data.local.datasource.DateLocalDataSource
 import com.javdc.tussapp.data.remote.datasource.DateRemoteDataSource
 import com.javdc.tussapp.data.repository.util.RepositoryErrorManager
-import com.javdc.tussapp.domain.model.DateVersionBo
+import com.javdc.tussapp.domain.model.DateVersion
 import com.javdc.tussapp.domain.repository.DateRepository
 import com.javdc.tussapp.domain.util.AsyncError
 import com.javdc.tussapp.domain.util.AsyncResult
@@ -14,14 +14,14 @@ import java.time.LocalDate
 class DateRepositoryImpl(
     private val dateRemoteDataSource: DateRemoteDataSource,
     private val dateLocalDataSource: DateLocalDataSource,
-): DateRepository {
+) : DateRepository {
 
-    override suspend fun getDateVersions(): Flow<AsyncResult<List<DateVersionBo>>> =
+    override suspend fun getDateVersions(): Flow<AsyncResult<List<DateVersion>>> =
         RepositoryErrorManager.wrap {
             dateRemoteDataSource.getDates()
         }
 
-    override suspend fun getDateVersionsFromLocal(): Flow<List<DateVersionBo>> =
+    override suspend fun getDateVersionsFromLocal(): Flow<List<DateVersion>> =
         dateLocalDataSource.getDateVersionsFlow()
 
     override suspend fun syncDateVersionsInLocal(): AsyncResult<Unit> {
@@ -34,8 +34,6 @@ class DateRepositoryImpl(
         }
     }
 
-    override suspend fun getVersion(date: LocalDate): Int? {
-        return dateLocalDataSource.getVersion(date)
-    }
-
+    override suspend fun getVersion(date: LocalDate): Int? =
+        dateLocalDataSource.getVersion(date)
 }

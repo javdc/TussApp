@@ -42,5 +42,4 @@ class AboutFragment : BaseFragment<FragmentAboutBinding>(FragmentAboutBinding::i
     private fun getAppVersion(): String? = context?.let {
         tryOrNull { it.packageManager.getPackageInfo(it.packageName, 0).versionName }
     }
-
 }

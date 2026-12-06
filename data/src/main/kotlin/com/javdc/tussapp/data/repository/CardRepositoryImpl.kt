@@ -3,7 +3,7 @@ package com.javdc.tussapp.data.repository
 import com.javdc.tussapp.data.local.datasource.CardLocalDataSource
 import com.javdc.tussapp.data.remote.datasource.CardRemoteDataSource
 import com.javdc.tussapp.data.repository.util.RepositoryErrorManager
-import com.javdc.tussapp.domain.model.CardBo
+import com.javdc.tussapp.domain.model.Card
 import com.javdc.tussapp.domain.repository.CardRepository
 import com.javdc.tussapp.domain.util.AsyncResult
 import com.javdc.tussapp.domain.util.mapToSingleAsyncResult
@@ -17,26 +17,26 @@ import kotlinx.coroutines.flow.last
 class CardRepositoryImpl(
     private val cardRemoteDataSource: CardRemoteDataSource,
     private val cardLocalDataSource: CardLocalDataSource,
-): CardRepository {
+) : CardRepository {
 
-    override suspend fun getCardStatus(cardNumber: Long): Flow<AsyncResult<CardBo>> =
+    override suspend fun getCardStatus(cardNumber: Long): Flow<AsyncResult<Card>> =
         RepositoryErrorManager.wrap {
             cardRemoteDataSource.getCardStatus(cardNumber)
         }
 
-    override suspend fun getCardsFromLocal(): Flow<List<CardBo>> =
+    override suspend fun getCardsFromLocal(): Flow<List<Card>> =
         cardLocalDataSource.getCards()
 
-    override suspend fun saveCardInLocal(card: CardBo) =
+    override suspend fun saveCardInLocal(card: Card) =
         cardLocalDataSource.addCard(card)
 
-    override suspend fun saveCardsInLocal(cards: List<CardBo>) =
+    override suspend fun saveCardsInLocal(cards: List<Card>) =
         cardLocalDataSource.addCards(cards)
 
-    override suspend fun updateCardFromRemoteInLocal(card: CardBo) =
+    override suspend fun updateCardFromRemoteInLocal(card: Card) =
         cardLocalDataSource.upsertCardFromRemote(card)
 
-    override suspend fun updateCardsFromRemoteInLocal(cards: List<CardBo>) =
+    override suspend fun updateCardsFromRemoteInLocal(cards: List<Card>) =
         cardLocalDataSource.upsertCardsFromRemote(cards)
 
     override suspend fun removeCardFromLocal(cardNumber: Long) =
@@ -52,11 +52,10 @@ class CardRepositoryImpl(
             }.awaitAll()
 
             ensureActive()
-            val updatedCards = results.filterIsInstance<AsyncResult.Success<CardBo>>().map { it.data }
+            val updatedCards = results.filterIsInstance<AsyncResult.Success<Card>>().map { it.data }
             updateCardsFromRemoteInLocal(updatedCards)
 
             return@coroutineScope results.mapToSingleAsyncResult()
         }
     }
-
 }

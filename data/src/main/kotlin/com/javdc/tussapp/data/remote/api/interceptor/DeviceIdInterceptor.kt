@@ -1,10 +1,10 @@
 package com.javdc.tussapp.data.remote.api.interceptor
 
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import okhttp3.Interceptor
 import okhttp3.Response
 import java.util.UUID
-import androidx.core.content.edit
 
 /**
  * The TUSSAM API rejects requests without a "deviceid" header with
@@ -21,7 +21,7 @@ class DeviceIdInterceptor(private val sharedPreferences: SharedPreferences) : In
         chain.proceed(
             chain.request().newBuilder()
                 .header(HEADER_DEVICE_ID, deviceId)
-                .build()
+                .build(),
         )
 
     private fun getOrCreateUuid(): String =
@@ -37,5 +37,4 @@ class DeviceIdInterceptor(private val sharedPreferences: SharedPreferences) : In
         // Version of the official AppTUSSAM app this header format was taken from
         private const val OFFICIAL_APP_VERSION = "5.0.6"
     }
-
 }
