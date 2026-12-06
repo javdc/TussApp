@@ -1,8 +1,8 @@
 package com.javdc.tussapp.data.local.datasource
 
 import com.javdc.tussapp.data.local.dao.DateVersionDAO
-import com.javdc.tussapp.data.local.mapper.toDomain
 import com.javdc.tussapp.data.local.mapper.toDBO
+import com.javdc.tussapp.data.local.mapper.toDomain
 import com.javdc.tussapp.data.local.model.DateVersionDBO
 import com.javdc.tussapp.domain.model.DateVersion
 import kotlinx.coroutines.flow.Flow

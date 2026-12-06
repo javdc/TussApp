@@ -1,8 +1,8 @@
 package com.javdc.tussapp.data.local.datasource
 
 import com.javdc.tussapp.data.local.dao.CardDAO
-import com.javdc.tussapp.data.local.mapper.toDomain
 import com.javdc.tussapp.data.local.mapper.toDBO
+import com.javdc.tussapp.data.local.mapper.toDomain
 import com.javdc.tussapp.data.local.mapper.toUpdateFromRemoteDBO
 import com.javdc.tussapp.domain.model.Card
 import kotlinx.coroutines.flow.Flow

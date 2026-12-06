@@ -3,8 +3,8 @@ package com.javdc.tussapp.data.local.datasource
 import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.javdc.tussapp.data.local.dao.StopDAO
-import com.javdc.tussapp.data.local.mapper.toDomain
 import com.javdc.tussapp.data.local.mapper.toDBO
+import com.javdc.tussapp.data.local.mapper.toDomain
 import com.javdc.tussapp.data.local.model.StopLineCrossReferenceDBO
 import com.javdc.tussapp.domain.model.Stop
 import kotlinx.coroutines.flow.Flow
