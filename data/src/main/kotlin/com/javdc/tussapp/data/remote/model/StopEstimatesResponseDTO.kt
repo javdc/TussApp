@@ -1,25 +1,29 @@
 package com.javdc.tussapp.data.remote.model
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class StopEstimatesResponseDTO(
-    @SerializedName("codigo") val code: Int,
-    @SerializedName("descripcion") val description: TextWithFormatDTO?,
-    @SerializedName("posicion") val position: PositionDTO?,
-    @SerializedName("lineasCoincidentes") val matchingLines: List<LineWithEstimatesDTO>?,
+    @SerialName("codigo") val code: Int,
+    @SerialName("descripcion") val description: TextWithFormatDTO? = null,
+    @SerialName("posicion") val position: PositionDTO? = null,
+    @SerialName("lineasCoincidentes") val matchingLines: List<LineWithEstimatesDTO>? = null,
 )
 
+@Serializable
 data class LineWithEstimatesDTO(
-    @SerializedName("lineaId") val id: Int,
-    @SerializedName("labelLinea") val label: String?,
-    @SerializedName("color") val color: String?,
-    @SerializedName("estimaciones") val estimates: List<EstimateDTO>?,
+    @SerialName("lineaId") val id: Int,
+    @SerialName("labelLinea") val label: String? = null,
+    @SerialName("color") val color: String? = null,
+    @SerialName("estimaciones") val estimates: List<EstimateDTO>? = null,
 )
 
+@Serializable
 data class EstimateDTO(
-    @SerializedName("vehiculo") val vehicle: Int,
-    @SerializedName("destino") val destination: TextWithFormatDTO?,
-    @SerializedName("distancia") val distance: Int?,
-    @SerializedName("segundos") val seconds: Int?,
-    @SerializedName("atributos") val attributes: List<String>,
+    @SerialName("vehiculo") val vehicle: Int,
+    @SerialName("destino") val destination: TextWithFormatDTO? = null,
+    @SerialName("distancia") val distance: Int? = null,
+    @SerialName("segundos") val seconds: Int? = null,
+    @SerialName("atributos") val attributes: List<String> = emptyList(),
 )

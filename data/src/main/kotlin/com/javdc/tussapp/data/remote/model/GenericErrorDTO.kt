@@ -1,9 +1,11 @@
 package com.javdc.tussapp.data.remote.model
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class GenericErrorDTO(
-    @SerializedName("estado") val status: String,
-    @SerializedName("mensaje") val message: String,
-    @SerializedName("detalles") val details: List<String>?,
+    @SerialName("estado") val status: String,
+    @SerialName("mensaje") val message: String,
+    @SerialName("detalles") val details: List<String>? = null,
 )

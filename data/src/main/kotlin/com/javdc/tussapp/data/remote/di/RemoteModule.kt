@@ -19,14 +19,17 @@ import com.javdc.tussapp.data.remote.datasource.StopRemoteDataSource
 import com.javdc.tussapp.data.remote.datasource.StopRemoteDataSourceImpl
 import com.javdc.tussapp.data.remote.datasource.TokenDataSource
 import com.javdc.tussapp.data.remote.datasource.TokenDataSourceImpl
+import com.javdc.tussapp.data.remote.util.RemoteErrorManager
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.concurrent.TimeUnit
 import javax.inject.Named
 import javax.inject.Singleton
@@ -73,11 +76,28 @@ object RemoteModule {
 
     @Provides
     @Singleton
-    fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit =
+    fun provideJson(): Json =
+        Json {
+            ignoreUnknownKeys = true
+            coerceInputValues = true
+            isLenient = true
+        }
+
+    @Provides
+    @Singleton
+    fun provideRemoteErrorManager(json: Json): RemoteErrorManager =
+        RemoteErrorManager(json)
+
+    @Provides
+    @Singleton
+    fun provideRetrofit(
+        okHttpClient: OkHttpClient,
+        json: Json,
+    ): Retrofit =
         Retrofit.Builder()
             .client(okHttpClient)
             .baseUrl("https://api.tussam.es/")
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
 
     @Provides
@@ -94,11 +114,14 @@ object RemoteModule {
     @Provides
     @Singleton
     @Named("retrofitForOAuthTokenRetrieval")
-    fun provideRetrofitForOAuthTokenRetrieval(@Named("okHttpClientForOAuthTokenRetrieval") okHttpClient: OkHttpClient): Retrofit =
+    fun provideRetrofitForOAuthTokenRetrieval(
+        @Named("okHttpClientForOAuthTokenRetrieval") okHttpClient: OkHttpClient,
+        json: Json,
+    ): Retrofit =
         Retrofit.Builder()
             .client(okHttpClient)
             .baseUrl("https://auth.tussam.es/")
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
 
     @Provides
@@ -136,21 +159,33 @@ object RemoteModule {
 
     @Provides
     @Singleton
-    fun provideCardRemoteDataSource(cardService: CardService): CardRemoteDataSource =
-        CardRemoteDataSourceImpl(cardService)
+    fun provideCardRemoteDataSource(
+        cardService: CardService,
+        remoteErrorManager: RemoteErrorManager,
+    ): CardRemoteDataSource =
+        CardRemoteDataSourceImpl(cardService, remoteErrorManager)
 
     @Provides
     @Singleton
-    fun provideStopDateRemoteDataSource(dateService: DateService): DateRemoteDataSource =
-        DateRemoteDataSourceImpl(dateService)
+    fun provideStopDateRemoteDataSource(
+        dateService: DateService,
+        remoteErrorManager: RemoteErrorManager,
+    ): DateRemoteDataSource =
+        DateRemoteDataSourceImpl(dateService, remoteErrorManager)
 
     @Provides
     @Singleton
-    fun provideNoticeRemoteDataSource(noticeService: NoticeService): NoticeRemoteDataSource =
-        NoticeRemoteDataSourceImpl(noticeService)
+    fun provideNoticeRemoteDataSource(
+        noticeService: NoticeService,
+        remoteErrorManager: RemoteErrorManager,
+    ): NoticeRemoteDataSource =
+        NoticeRemoteDataSourceImpl(noticeService, remoteErrorManager)
 
     @Provides
     @Singleton
-    fun provideStopRemoteDataSource(stopService: StopService): StopRemoteDataSource =
-        StopRemoteDataSourceImpl(stopService)
+    fun provideStopRemoteDataSource(
+        stopService: StopService,
+        remoteErrorManager: RemoteErrorManager,
+    ): StopRemoteDataSource =
+        StopRemoteDataSourceImpl(stopService, remoteErrorManager)
 }

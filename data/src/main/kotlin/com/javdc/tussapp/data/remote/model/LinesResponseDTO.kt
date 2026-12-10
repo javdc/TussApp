@@ -1,24 +1,28 @@
 package com.javdc.tussapp.data.remote.model
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class LinesResponseDTO(
-    @SerializedName("generadoPara") val date: String,
-    @SerializedName("lineasDisponibles") val availableLines: List<LineDTO>?,
+    @SerialName("generadoPara") val date: String,
+    @SerialName("lineasDisponibles") val availableLines: List<LineDTO>? = null,
 )
 
+@Serializable
 data class LineDTO(
-    @SerializedName("linea") val id: Int,
-    @SerializedName("labelLinea") val label: String?,
-    @SerializedName("sublinea") val subline: Int?,
-    @SerializedName("descripcion") val description: TextWithFormatDTO?,
-    @SerializedName("color") val color: String?,
-    @SerializedName("destinos") val destinations: List<DestinationDTO>?,
+    @SerialName("linea") val id: Int,
+    @SerialName("labelLinea") val label: String? = null,
+    @SerialName("sublinea") val subline: Int? = null,
+    @SerialName("descripcion") val description: TextWithFormatDTO? = null,
+    @SerialName("color") val color: String? = null,
+    @SerialName("destinos") val destinations: List<DestinationDTO>? = null,
 )
 
+@Serializable
 data class DestinationDTO(
-    @SerializedName("sentido") val direction: Int,
-    @SerializedName("destino") val destination: TextWithFormatDTO?,
-    @SerializedName("horaInicio") val startTime: String?,
-    @SerializedName("horaFin") val endTime: String?,
+    @SerialName("sentido") val direction: Int,
+    @SerialName("destino") val destination: TextWithFormatDTO? = null,
+    @SerialName("horaInicio") val startTime: String? = null,
+    @SerialName("horaFin") val endTime: String? = null,
 )

@@ -1,16 +1,19 @@
 package com.javdc.tussapp.data.remote.model
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class StopDTO(
-    @SerializedName("codigo") val code: Int,
-    @SerializedName("descripcion") val description: TextWithFormatDTO?,
-    @SerializedName("posicion") val position: PositionDTO?,
-    @SerializedName("lineasCoincidentes") val lines: List<StopLineDTO>?,
+    @SerialName("codigo") val code: Int,
+    @SerialName("descripcion") val description: TextWithFormatDTO? = null,
+    @SerialName("posicion") val position: PositionDTO? = null,
+    @SerialName("lineasCoincidentes") val lines: List<StopLineDTO>? = null,
 )
 
+@Serializable
 data class StopLineDTO(
-    @SerializedName("linea") val id: Int,
-    @SerializedName("labelLinea") val label: String?,
-    @SerializedName("color") val color: String?,
+    @SerialName("linea") val id: Int,
+    @SerialName("labelLinea") val label: String? = null,
+    @SerialName("color") val color: String? = null,
 )

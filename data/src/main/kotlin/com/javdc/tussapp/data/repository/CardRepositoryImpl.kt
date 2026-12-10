@@ -2,7 +2,6 @@ package com.javdc.tussapp.data.repository
 
 import com.javdc.tussapp.data.local.datasource.CardLocalDataSource
 import com.javdc.tussapp.data.remote.datasource.CardRemoteDataSource
-import com.javdc.tussapp.data.repository.util.RepositoryErrorManager
 import com.javdc.tussapp.domain.model.Card
 import com.javdc.tussapp.domain.repository.CardRepository
 import com.javdc.tussapp.domain.util.AsyncResult
@@ -20,9 +19,7 @@ class CardRepositoryImpl(
 ) : CardRepository {
 
     override suspend fun getCardStatus(cardNumber: Long): Flow<AsyncResult<Card>> =
-        RepositoryErrorManager.wrap {
-            cardRemoteDataSource.getCardStatus(cardNumber)
-        }
+        cardRemoteDataSource.getCardStatus(cardNumber)
 
     override suspend fun getCardsFromLocal(): Flow<List<Card>> =
         cardLocalDataSource.getCards()

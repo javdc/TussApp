@@ -2,7 +2,6 @@ package com.javdc.tussapp.data.repository
 
 import com.javdc.tussapp.data.local.datasource.StopLocalDataSource
 import com.javdc.tussapp.data.remote.datasource.StopRemoteDataSource
-import com.javdc.tussapp.data.repository.util.RepositoryErrorManager
 import com.javdc.tussapp.domain.model.LineStop
 import com.javdc.tussapp.domain.model.LinesResponse
 import com.javdc.tussapp.domain.model.Stop
@@ -20,24 +19,16 @@ class StopRepositoryImpl(
 ) : StopRepository {
 
     override suspend fun getStopEstimates(stopCode: Int): Flow<AsyncResult<StopEstimatesResponse>> =
-        RepositoryErrorManager.wrap {
-            stopRemoteDataSource.getStopEstimates(stopCode)
-        }
+        stopRemoteDataSource.getStopEstimates(stopCode)
 
     override suspend fun getStops(version: Int): Flow<AsyncResult<List<Stop>>> =
-        RepositoryErrorManager.wrap {
-            stopRemoteDataSource.getStops(version)
-        }
+        stopRemoteDataSource.getStops(version)
 
     override suspend fun getLines(date: LocalDateTime): Flow<AsyncResult<LinesResponse>> =
-        RepositoryErrorManager.wrap {
-            stopRemoteDataSource.getLines(date)
-        }
+        stopRemoteDataSource.getLines(date)
 
     override suspend fun getLineDirectionStops(lineId: Int, direction: Int, date: LocalDateTime): Flow<AsyncResult<List<LineStop>>> =
-        RepositoryErrorManager.wrap {
-            stopRemoteDataSource.getLineDirectionStops(lineId, direction, date)
-        }
+        stopRemoteDataSource.getLineDirectionStops(lineId, direction, date)
 
     override suspend fun getStopsWithLinesFromLocal(): Flow<List<Stop>> =
         stopLocalDataSource.getStopsWithLines()
