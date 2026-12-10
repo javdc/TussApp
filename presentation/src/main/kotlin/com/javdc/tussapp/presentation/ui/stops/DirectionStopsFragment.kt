@@ -25,6 +25,12 @@ class DirectionStopsFragment : BaseFragment<FragmentDirectionStopsBinding>(Fragm
         observeStops()
     }
 
+    override fun onDestroyView() {
+        binding?.directionStopsRecyclerView?.adapter = null
+        adapter = null
+        super.onDestroyView()
+    }
+
     private fun setUpDestinationsRecycler() {
         adapter = LineStopAdapter { stopCode, view ->
             (parentFragment as? LineDirectionsFragment)?.navigateToTimeEstimates(stopCode, view)

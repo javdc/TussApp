@@ -47,6 +47,18 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         viewModel.refreshNoticesIfNeeded()
     }
 
+    override fun onDestroyView() {
+        binding?.apply {
+            homeNoticesRecyclerView.adapter = null
+            homeFavoriteStopsRecyclerView.adapter = null
+            homeStopSuggestionsRecyclerView.adapter = null
+        }
+        noticeAdapter = null
+        favoriteStopAdapter = null
+        stopSuggestionAdapter = null
+        super.onDestroyView()
+    }
+
     private fun setupEdgeToEdge() {
         binding?.apply {
             homeAppBarLayout.applySafeInsets(ignoreBottom = true)
