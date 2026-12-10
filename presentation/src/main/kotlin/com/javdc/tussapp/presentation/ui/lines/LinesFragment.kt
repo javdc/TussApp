@@ -48,6 +48,12 @@ class LinesFragment : BaseFragment<FragmentLinesBinding>(FragmentLinesBinding::i
         observeLines()
     }
 
+    override fun onDestroyView() {
+        binding?.linesRecyclerView?.adapter = null
+        adapter = null
+        super.onDestroyView()
+    }
+
     private fun setupEdgeToEdge() {
         binding?.apply {
             linesAppBarLayout.applySafeInsets(ignoreBottom = true)

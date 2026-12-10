@@ -45,6 +45,12 @@ class StopEstimatesFragment : BaseFragment<FragmentStopEstimatesBinding>(Fragmen
         viewModel.observeFavoriteStatusFromLocal(args.stopCode)
     }
 
+    override fun onDestroyView() {
+        binding?.stopEstimatesRecyclerView?.adapter = null
+        adapter = null
+        super.onDestroyView()
+    }
+
     override fun onResume() {
         super.onResume()
         updateStopEstimatesTimer = Timer().apply {

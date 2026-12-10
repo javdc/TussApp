@@ -34,6 +34,12 @@ class CardsFragment : BaseFragment<FragmentCardsBinding>(FragmentCardsBinding::i
         observeSuccessfullyAddedCardNumber()
     }
 
+    override fun onDestroyView() {
+        binding?.cardsRecyclerView?.adapter = null
+        adapter = null
+        super.onDestroyView()
+    }
+
     private fun setupEdgeToEdge() {
         binding?.apply {
             cardsAppBarLayout.applySafeInsets(ignoreBottom = true)
