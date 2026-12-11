@@ -1,9 +1,11 @@
 package com.javdc.tussapp.data.remote.model
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class TextWithFormatDTO(
-    @SerializedName("texto") val text: String?,
-    @SerializedName("formato") val format: List<String>?,
-    @SerializedName("iconos") val icons: List<String>?,
+    @SerialName("texto") val text: String? = null,
+    @SerialName("formato") val format: List<String>? = null,
+    @SerialName("iconos") val icons: List<String>? = null,
 )

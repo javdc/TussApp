@@ -1,8 +1,10 @@
 package com.javdc.tussapp.data.remote.model
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class DateVersionDTO(
-    @SerializedName("fecha") val date: String?,
-    @SerializedName("version") val version: Int?,
+    @SerialName("fecha") val date: String? = null,
+    @SerialName("version") val version: Int? = null,
 )

@@ -1,8 +1,10 @@
 package com.javdc.tussapp.data.remote.model
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class PositionDTO(
-    @SerializedName("latitudE6") val lat: Long?,
-    @SerializedName("longitudE6") val long: Long?,
+    @SerialName("latitudE6") val lat: Long? = null,
+    @SerialName("longitudE6") val long: Long? = null,
 )

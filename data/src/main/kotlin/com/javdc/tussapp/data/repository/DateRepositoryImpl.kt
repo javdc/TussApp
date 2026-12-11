@@ -2,7 +2,6 @@ package com.javdc.tussapp.data.repository
 
 import com.javdc.tussapp.data.local.datasource.DateLocalDataSource
 import com.javdc.tussapp.data.remote.datasource.DateRemoteDataSource
-import com.javdc.tussapp.data.repository.util.RepositoryErrorManager
 import com.javdc.tussapp.domain.model.DateVersion
 import com.javdc.tussapp.domain.repository.DateRepository
 import com.javdc.tussapp.domain.util.AsyncError
@@ -17,9 +16,7 @@ class DateRepositoryImpl(
 ) : DateRepository {
 
     override suspend fun getDateVersions(): Flow<AsyncResult<List<DateVersion>>> =
-        RepositoryErrorManager.wrap {
-            dateRemoteDataSource.getDates()
-        }
+        dateRemoteDataSource.getDates()
 
     override suspend fun getDateVersionsFromLocal(): Flow<List<DateVersion>> =
         dateLocalDataSource.getDateVersionsFlow()

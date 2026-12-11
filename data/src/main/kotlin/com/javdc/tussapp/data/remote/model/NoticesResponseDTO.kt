@@ -1,40 +1,45 @@
 package com.javdc.tussapp.data.remote.model
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class NoticesResponseDTO(
-    @SerializedName("numeroAvisos") val numberOfNotices: Int?,
-    @SerializedName("avisos") val notices: List<NoticeDTO>?,
-    @SerializedName("status") val status: String?, // Unused in official app
-    @SerializedName("error") val error: String?, // Unused in official app
+    @SerialName("numeroAvisos") val numberOfNotices: Int? = null,
+    @SerialName("avisos") val notices: List<NoticeDTO>? = null,
+    @SerialName("status") val status: String? = null, // Unused in official app
+    @SerialName("error") val error: String? = null, // Unused in official app
 )
 
+@Serializable
 data class NoticeDTO(
-    @SerializedName("avisoId") val noticeId: Int,
-    @SerializedName("titulo") val title: String?,
-    @SerializedName("descripcion") val description: String?,
-    @SerializedName("url") val url: String?,
-    @SerializedName("lineas") val lines: List<NoticeLineDTO>?,
-    @SerializedName("paradas") val stops: List<NoticeStopDTO>?,
-    @SerializedName("fechaInicio") val startDate: Long?,
-    @SerializedName("fechaFin") val endDate: Long?, // Unused in official app
-    @SerializedName("categoria") val category: Int?, // Unused in official app
-    @SerializedName("enviarComoPush") val sendAsPush: Int?, // Unused in official app
-    @SerializedName("emailComoEmail") val emailAsEmail: Int?, // Unused in official app
-    @SerializedName("imagen") val imageBase64: String?,
-    @SerializedName("tipoImagen") val imageType: Int?, // 1 small image, else big image
-    @SerializedName("orden") val order: Int?,
-    @SerializedName("mostrarEnLaHome") val showInHome: Int?, // true if != 0
+    @SerialName("avisoId") val noticeId: Int,
+    @SerialName("titulo") val title: String? = null,
+    @SerialName("descripcion") val description: String? = null,
+    @SerialName("url") val url: String? = null,
+    @SerialName("lineas") val lines: List<NoticeLineDTO>? = null,
+    @SerialName("paradas") val stops: List<NoticeStopDTO>? = null,
+    @SerialName("fechaInicio") val startDate: Long? = null,
+    @SerialName("fechaFin") val endDate: Long? = null, // Unused in official app
+    @SerialName("categoria") val category: Int? = null, // Unused in official app
+    @SerialName("enviarComoPush") val sendAsPush: Int? = null, // Unused in official app
+    @SerialName("emailComoEmail") val emailAsEmail: Int? = null, // Unused in official app
+    @SerialName("imagen") val imageBase64: String? = null,
+    @SerialName("tipoImagen") val imageType: Int? = null, // 1 small image, else big image
+    @SerialName("orden") val order: Int? = null,
+    @SerialName("mostrarEnLaHome") val showInHome: Int? = null, // true if != 0
 )
 
+@Serializable
 data class NoticeLineDTO(
-    @SerializedName("lineaId") val lineId: Int?,
-    @SerializedName("nombre") val name: String?,
-    @SerializedName("label") val label: String?,
-    @SerializedName("color") val color: String?,
+    @SerialName("lineaId") val lineId: Int? = null,
+    @SerialName("nombre") val name: String? = null,
+    @SerialName("label") val label: String? = null,
+    @SerialName("color") val color: String? = null,
 )
 
+@Serializable
 data class NoticeStopDTO(
-    @SerializedName("paradaId") val stopId: Int?,
-    @SerializedName("nombre") val name: String?,
+    @SerialName("paradaId") val stopId: Int? = null,
+    @SerialName("nombre") val name: String? = null,
 )
