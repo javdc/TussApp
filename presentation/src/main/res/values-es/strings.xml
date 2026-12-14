@@ -19,6 +19,8 @@
     <string name="action_add">Añadir</string>
     <string name="action_edit">Editar</string>
     <string name="action_save">Guardar</string>
+    <string name="action_export_data">Exportar datos</string>
+    <string name="action_import_data">Importar datos</string>
 
     <string name="error_generic">Error</string>
     <string name="error_generic_with_http_code">Error %d</string>
@@ -30,8 +32,8 @@
     <string name="error_timeout_error">Tiempo de espera agotado</string>
     <string name="error_timeout_error_description">El servidor ha tardado demasiado en responder. Comprueba tu conexión o inténtalo más tarde.</string>
 
-    <string name="error_empty_response_error">Respuesta vacía</string>
-    <string name="error_empty_response_error_description">La respuesta está vacía cuando no debería estarlo. Inténtalo más tarde.</string>
+    <string name="error_empty_data">Datos vacíos</string>
+    <string name="error_empty_data_description">Los datos están vacíos cuando no deberían estarlo.</string>
 
     <string name="line_format">Línea %s</string>
     <string name="stop_format">Parada %d</string>
@@ -84,5 +86,12 @@
     <string name="about_made_with_love_footer">Hecho con &#9829; por Javi</string>
     <string name="about_issues_title">¿Problemas? ¿Sugerencias?</string>
     <string name="about_issues">Puedes reportar errores o hacer sugerencias en https://github.com/javdc/TussApp/issues</string>
+
+    <string name="success_export_data">Datos exportados correctamente</string>
+    <string name="success_import_data">Datos importados correctamente</string>
+    <string name="error_export_data">No se han podido exportar los datos</string>
+    <string name="error_import_data">No se han podido importar los datos</string>
+    <string name="error_import_data_partial_cards">No se han podido importar algunas tarjetas</string>
+    <string name="error_import_data_empty">No se han encontrado datos en el archivo</string>
 
 </resources>

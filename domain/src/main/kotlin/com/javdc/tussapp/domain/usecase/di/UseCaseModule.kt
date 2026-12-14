@@ -1,5 +1,6 @@
 package com.javdc.tussapp.domain.usecase.di
 
+import com.javdc.tussapp.domain.repository.BackupRepository
 import com.javdc.tussapp.domain.repository.CardRepository
 import com.javdc.tussapp.domain.repository.DateRepository
 import com.javdc.tussapp.domain.repository.FavoriteStopRepository
@@ -7,6 +8,8 @@ import com.javdc.tussapp.domain.repository.NoticeRepository
 import com.javdc.tussapp.domain.repository.StopRepository
 import com.javdc.tussapp.domain.usecase.AddStopToFavoritesUseCase
 import com.javdc.tussapp.domain.usecase.AddStopToFavoritesUseCaseImpl
+import com.javdc.tussapp.domain.usecase.ExportBackupUseCase
+import com.javdc.tussapp.domain.usecase.ExportBackupUseCaseImpl
 import com.javdc.tussapp.domain.usecase.GetAvailableDatesUseCase
 import com.javdc.tussapp.domain.usecase.GetAvailableDatesUseCaseImpl
 import com.javdc.tussapp.domain.usecase.GetCardAndSaveInLocalUseCase
@@ -27,6 +30,8 @@ import com.javdc.tussapp.domain.usecase.GetStopEstimatesUseCase
 import com.javdc.tussapp.domain.usecase.GetStopEstimatesUseCaseImpl
 import com.javdc.tussapp.domain.usecase.GetStopsWithLinesFromLocalUseCase
 import com.javdc.tussapp.domain.usecase.GetStopsWithLinesFromLocalUseCaseImpl
+import com.javdc.tussapp.domain.usecase.ImportBackupUseCase
+import com.javdc.tussapp.domain.usecase.ImportBackupUseCaseImpl
 import com.javdc.tussapp.domain.usecase.IsStopFavoriteUseCase
 import com.javdc.tussapp.domain.usecase.IsStopFavoriteUseCaseImpl
 import com.javdc.tussapp.domain.usecase.RemoveCardFromLocalUseCase
@@ -141,4 +146,28 @@ object UseCaseModule {
     @Provides
     fun provideGetAvailableDatesUseCase(dateRepository: DateRepository): GetAvailableDatesUseCase =
         GetAvailableDatesUseCaseImpl(dateRepository)
+
+    @Provides
+    fun provideExportBackupUseCase(
+        getFavoriteStopsUseCase: GetFavoriteStopsUseCase,
+        getCardsFromLocalUseCase: GetCardsFromLocalUseCase,
+        backupRepository: BackupRepository,
+    ): ExportBackupUseCase =
+        ExportBackupUseCaseImpl(
+            getFavoriteStopsUseCase,
+            getCardsFromLocalUseCase,
+            backupRepository,
+        )
+
+    @Provides
+    fun provideImportBackupUseCase(
+        backupRepository: BackupRepository,
+        favoriteStopRepository: FavoriteStopRepository,
+        getCardAndSaveInLocalUseCase: GetCardAndSaveInLocalUseCase,
+    ): ImportBackupUseCase =
+        ImportBackupUseCaseImpl(
+            backupRepository,
+            favoriteStopRepository,
+            getCardAndSaveInLocalUseCase,
+        )
 }

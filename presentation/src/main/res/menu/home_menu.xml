@@ -3,6 +3,16 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
+        android:id="@+id/home_export_data"
+        android:title="@string/action_export_data"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/home_import_data"
+        android:title="@string/action_import_data"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/home_about"
         android:icon="@drawable/ic_info"
         android:title="@string/about"

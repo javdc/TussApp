@@ -1,5 +1,6 @@
 package com.javdc.tussapp.data.di
 
+import com.javdc.tussapp.data.local.datasource.BackupDataSource
 import com.javdc.tussapp.data.local.datasource.CardLocalDataSource
 import com.javdc.tussapp.data.local.datasource.DateLocalDataSource
 import com.javdc.tussapp.data.local.datasource.FavoriteStopLocalDataSource
@@ -8,11 +9,13 @@ import com.javdc.tussapp.data.remote.datasource.CardRemoteDataSource
 import com.javdc.tussapp.data.remote.datasource.DateRemoteDataSource
 import com.javdc.tussapp.data.remote.datasource.NoticeRemoteDataSource
 import com.javdc.tussapp.data.remote.datasource.StopRemoteDataSource
+import com.javdc.tussapp.data.repository.BackupRepositoryImpl
 import com.javdc.tussapp.data.repository.CardRepositoryImpl
 import com.javdc.tussapp.data.repository.DateRepositoryImpl
 import com.javdc.tussapp.data.repository.FavoriteStopRepositoryImpl
 import com.javdc.tussapp.data.repository.NoticeRepositoryImpl
 import com.javdc.tussapp.data.repository.StopRepositoryImpl
+import com.javdc.tussapp.domain.repository.BackupRepository
 import com.javdc.tussapp.domain.repository.CardRepository
 import com.javdc.tussapp.domain.repository.DateRepository
 import com.javdc.tussapp.domain.repository.FavoriteStopRepository
@@ -73,4 +76,10 @@ object RepositoryModule {
         stopRemoteDataSource,
         stopLocalDataSource,
     )
+
+    @Provides
+    @Singleton
+    fun provideBackupRepository(
+        backupDataSource: BackupDataSource,
+    ): BackupRepository = BackupRepositoryImpl(backupDataSource)
 }

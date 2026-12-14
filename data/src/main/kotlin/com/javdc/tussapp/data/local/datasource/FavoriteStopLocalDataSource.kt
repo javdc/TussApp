@@ -11,6 +11,7 @@ interface FavoriteStopLocalDataSource {
     suspend fun getFavoriteStops(): Flow<List<FavoriteStop>>
     suspend fun isStopFavorite(code: Int): Flow<Boolean>
     suspend fun addStopToFavorites(code: Int)
+    suspend fun addStopsToFavorites(codes: List<Int>)
     suspend fun removeStopFromFavorites(code: Int)
 }
 
@@ -26,6 +27,12 @@ class FavoriteStopLocalDataSourceImpl(
 
     override suspend fun addStopToFavorites(code: Int) {
         favoriteStopDAO.insertFavoriteStop(FavoriteStopDBO(code))
+    }
+
+    override suspend fun addStopsToFavorites(codes: List<Int>) {
+        if (codes.isNotEmpty()) {
+            favoriteStopDAO.insertFavoriteStops(codes.map { FavoriteStopDBO(it) })
+        }
     }
 
     override suspend fun removeStopFromFavorites(code: Int) {
