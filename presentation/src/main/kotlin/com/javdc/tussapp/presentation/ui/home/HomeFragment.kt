@@ -3,12 +3,16 @@ package com.javdc.tussapp.presentation.ui.home
 import android.os.Bundle
 import android.view.View
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.search.SearchView
+import com.javdc.tussapp.common.util.serverZoneId
+import com.javdc.tussapp.domain.model.ImportBackupResult
+import com.javdc.tussapp.domain.util.AsyncError
 import com.javdc.tussapp.domain.util.AsyncResult
 import com.javdc.tussapp.presentation.R
 import com.javdc.tussapp.presentation.databinding.FragmentHomeBinding
@@ -17,7 +21,10 @@ import com.javdc.tussapp.presentation.util.applySafeInsets
 import com.javdc.tussapp.presentation.util.safeNavigate
 import com.javdc.tussapp.presentation.util.setUpExitAndReenterTransitionsForContainerTransform
 import com.javdc.tussapp.presentation.util.setUpPostponedEnterTransition
+import com.javdc.tussapp.presentation.util.showSnackbar
 import dagger.hilt.android.AndroidEntryPoint
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 
 @AndroidEntryPoint
 class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate) {
@@ -27,6 +34,18 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     private var noticeAdapter: NoticeAdapter? = null
     private var favoriteStopAdapter: FavoriteStopAdapter? = null
     private var stopSuggestionAdapter: StopSuggestionAdapter? = null
+
+    private val exportDataLauncher = registerForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json"),
+    ) { uri ->
+        uri?.let { viewModel.exportBackup(it.toString()) }
+    }
+
+    private val importDataLauncher = registerForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        uri?.let { viewModel.importBackup(it.toString()) }
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -40,6 +59,8 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         observeFavoriteStops()
         observeNotices()
         observeStopSuggestions()
+        observeExportBackupStatus()
+        observeImportBackupStatus()
     }
 
     override fun onResume() {
@@ -72,6 +93,15 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
                 when (it.itemId) {
                     R.id.home_about -> {
                         findNavController().safeNavigate(HomeFragmentDirections.actionHomeFragmentToAboutFragment())
+                        true
+                    }
+                    R.id.home_export_data -> {
+                        val date = LocalDate.now(serverZoneId).format(DateTimeFormatter.ISO_LOCAL_DATE)
+                        exportDataLauncher.launch("tussapp-data-$date.json")
+                        true
+                    }
+                    R.id.home_import_data -> {
+                        importDataLauncher.launch(arrayOf("application/json"))
                         true
                     }
                     else -> {
@@ -173,6 +203,51 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
                         }
                         noticeAdapter?.submitList(result.data)
                     }
+                }
+            }
+        }
+    }
+
+    private fun observeExportBackupStatus() {
+        viewModel.exportBackupStatusLiveData.observe(viewLifecycleOwner) { event ->
+            val result = event.getContentIfNotHandled() ?: return@observe
+            when (result) {
+                is AsyncResult.Loading -> {
+                    // no-op
+                }
+                is AsyncResult.Error -> {
+                    showSnackbar(R.string.error_export_data)
+                }
+                is AsyncResult.Success -> {
+                    showSnackbar(R.string.success_export_data)
+                }
+            }
+        }
+    }
+
+    private fun observeImportBackupStatus() {
+        viewModel.importBackupStatusLiveData.observe(viewLifecycleOwner) { event ->
+            val result = event.getContentIfNotHandled() ?: return@observe
+            when (result) {
+                is AsyncResult.Loading -> {
+                    // no-op
+                }
+                is AsyncResult.Error -> {
+                    showSnackbar(
+                        if (result.error is AsyncError.EmptyError) {
+                            R.string.error_import_data_empty
+                        } else {
+                            R.string.error_import_data
+                        },
+                    )
+                }
+                is AsyncResult.Success -> {
+                    showSnackbar(
+                        when (result.data) {
+                            ImportBackupResult.SUCCESS -> R.string.success_import_data
+                            ImportBackupResult.PARTIAL_SUCCESS -> R.string.error_import_data_partial_cards
+                        },
+                    )
                 }
             }
         }

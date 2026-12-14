@@ -36,9 +36,9 @@ class ErrorView(context: Context, attrs: AttributeSet) : FrameLayout(context, at
                     errorViewTitleTextView.text = context.getString(R.string.error_timeout_error)
                     errorViewMessageTextView.text = context.getString(R.string.error_timeout_error_description)
                 }
-                is AsyncError.EmptyResponseError -> {
-                    errorViewTitleTextView.text = context.getString(R.string.error_empty_response_error)
-                    errorViewMessageTextView.text = context.getString(R.string.error_empty_response_error_description)
+                is AsyncError.EmptyError -> {
+                    errorViewTitleTextView.text = context.getString(R.string.error_empty_data)
+                    errorViewMessageTextView.text = context.getString(R.string.error_empty_data_description)
                 }
                 else -> {
                     errorViewTitleTextView.text = context.getString(R.string.error_generic)

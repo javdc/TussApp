@@ -5,13 +5,17 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.javdc.tussapp.domain.model.FavoriteStop
+import com.javdc.tussapp.domain.model.ImportBackupResult
 import com.javdc.tussapp.domain.model.Notice
 import com.javdc.tussapp.domain.model.Stop
+import com.javdc.tussapp.domain.usecase.ExportBackupUseCase
 import com.javdc.tussapp.domain.usecase.GetFavoriteStopsUseCase
 import com.javdc.tussapp.domain.usecase.GetNoticesUseCase
 import com.javdc.tussapp.domain.usecase.GetStopsWithLinesFromLocalUseCase
+import com.javdc.tussapp.domain.usecase.ImportBackupUseCase
 import com.javdc.tussapp.domain.usecase.SyncAllUseCase
 import com.javdc.tussapp.domain.util.AsyncResult
+import com.javdc.tussapp.presentation.util.Event
 import com.javdc.tussapp.presentation.util.normalize
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -26,6 +30,8 @@ class HomeViewModel @Inject constructor(
     private val getFavoriteStopsUseCase: GetFavoriteStopsUseCase,
     private val syncAllUseCase: SyncAllUseCase,
     private val getStopsWithLinesFromLocalUseCase: GetStopsWithLinesFromLocalUseCase,
+    private val exportBackupUseCase: ExportBackupUseCase,
+    private val importBackupUseCase: ImportBackupUseCase,
 ) : ViewModel() {
 
     private val _noticesLiveData = MutableLiveData<AsyncResult<List<Notice>>>()
@@ -39,6 +45,12 @@ class HomeViewModel @Inject constructor(
     private val _stopSuggestionsLiveData = MutableLiveData<List<Stop>>()
     val stopSuggestionsLiveData: LiveData<List<Stop>>
         get() = _stopSuggestionsLiveData
+
+    val exportBackupStatusLiveData: LiveData<Event<AsyncResult<Unit>>>
+        field = MutableLiveData<Event<AsyncResult<Unit>>>()
+
+    val importBackupStatusLiveData: LiveData<Event<AsyncResult<ImportBackupResult>>>
+        field = MutableLiveData<Event<AsyncResult<ImportBackupResult>>>()
 
     private var lastNoticesUpdateMillis: Long? = null
     private var stops: List<Stop> = emptyList()
@@ -102,6 +114,18 @@ class HomeViewModel @Inject constructor(
             } else {
                 _stopSuggestionsLiveData.postValue(stops.toList())
             }
+        }
+    }
+
+    fun exportBackup(fileUri: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            exportBackupStatusLiveData.postValue(Event(exportBackupUseCase(fileUri)))
+        }
+    }
+
+    fun importBackup(fileUri: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            importBackupStatusLiveData.postValue(Event(importBackupUseCase(fileUri)))
         }
     }
 

@@ -15,6 +15,9 @@ class FavoriteStopRepositoryImpl(
     override suspend fun addStopToFavorites(code: Int) =
         favoriteStopLocalDataSource.addStopToFavorites(code)
 
+    override suspend fun addStopsToFavorites(codes: List<Int>) =
+        favoriteStopLocalDataSource.addStopsToFavorites(codes)
+
     override suspend fun isStopFavorite(code: Int) =
         favoriteStopLocalDataSource.isStopFavorite(code)
 

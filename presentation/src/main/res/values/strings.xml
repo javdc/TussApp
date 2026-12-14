@@ -21,6 +21,8 @@
     <string name="action_add">Add</string>
     <string name="action_edit">Edit</string>
     <string name="action_save">Save</string>
+    <string name="action_export_data">Export data</string>
+    <string name="action_import_data">Import data</string>
 
     <string name="error_generic">Error</string>
     <string name="error_generic_with_http_code">Error %d</string>
@@ -32,8 +34,8 @@
     <string name="error_timeout_error">Connection timed out</string>
     <string name="error_timeout_error_description">Server took too long to respond. Check your connection or try again later.</string>
 
-    <string name="error_empty_response_error">Empty response</string>
-    <string name="error_empty_response_error_description">The response was empty when it shouldn\'t. Try again later.</string>
+    <string name="error_empty_data">Empty data</string>
+    <string name="error_empty_data_description">The data is empty when it shouldn\'t be.</string>
 
     <string name="line_format">Line %s</string>
     <string name="stop_format">Stop %d</string>
@@ -86,5 +88,12 @@
     <string name="about_made_with_love_footer">Made with &#9829; by Javi</string>
     <string name="about_issues_title">Issues? Suggestions?</string>
     <string name="about_issues">You can report issues or make suggestions at https://github.com/javdc/TussApp/issues</string>
+
+    <string name="success_export_data">Data exported successfully</string>
+    <string name="success_import_data">Data imported successfully</string>
+    <string name="error_export_data">Data could not be exported</string>
+    <string name="error_import_data">Data could not be imported</string>
+    <string name="error_import_data_partial_cards">Some cards could not be imported</string>
+    <string name="error_import_data_empty">No data found in the file</string>
 
 </resources>

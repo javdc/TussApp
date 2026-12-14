@@ -19,6 +19,9 @@ interface FavoriteStopDAO {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertFavoriteStop(favoriteStop: FavoriteStopDBO)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertFavoriteStops(favoriteStops: List<FavoriteStopDBO>)
+
     @Query("DELETE FROM favorite_stop WHERE stop_code = :code")
     suspend fun removeFavoriteStop(code: Int)
 

@@ -43,7 +43,7 @@ class StopRepositoryImpl(
                 stopLocalDataSource.saveStopsSyncVersion(version)
                 AsyncResult.Success(Unit)
             } else {
-                AsyncResult.Error(AsyncError.EmptyResponseError)
+                AsyncResult.Error(AsyncError.EmptyError)
             }
         } else {
             AsyncResult.Error((result as? AsyncResult.Error)?.error ?: AsyncError.UnknownError())
