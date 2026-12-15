@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  api.tussam.es / auth.tussam.es serve a leaf chaining to
+  "Sectigo Public Server Authentication Root R46", which is only in the
+  Android system trust store from Android 15. Devices on Android < 15
+  (e.g. Android 11) fail with "Trust anchor for certification path not found".
+
+  Bundle that public root for just these hosts, on top of the system store,
+  so older devices can anchor the chain. If TUSSAM ever serves a cross-signed
+  chain (via USERTrust RSA), this bundled root can be removed.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">api.tussam.es</domain>
+        <domain includeSubdomains="false">auth.tussam.es</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/sectigo_r46_root" />
+        </trust-anchors>
+    </domain-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
